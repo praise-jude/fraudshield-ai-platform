@@ -71,5 +71,8 @@ export async function POST(request: Request) {
     role,
     defaultView: defaultViewFor(role),
     flags: { isNewDevice, isNewCountry },
+    // Included so non-cookie clients (mobile) can hydrate a session locally.
+    // Ignored by the web client, which already has its session via cookies.
+    session: signInData.session,
   });
 }

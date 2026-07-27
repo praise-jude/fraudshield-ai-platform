@@ -13,7 +13,7 @@ import { NextResponse } from "next/server";
  * falls straight back to the existing cookie-based web session — the web
  * app's behavior is unchanged either way.
  */
-async function getBearerUser() {
+export async function getBearerUser() {
   const authHeader = (await headers()).get("authorization");
   if (!authHeader?.startsWith("Bearer ")) return null;
   const token = authHeader.slice("Bearer ".length).trim();

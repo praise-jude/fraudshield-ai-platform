@@ -14,11 +14,21 @@ export async function POST(request: Request) {
   const supabase = await createClient();
   const origin = request.headers.get("origin") ?? new URL(request.url).origin;
 
+  // Mobile has no meaningful browser `origin` to redirect back into, so it
+  // sends its own deep-link scheme instead. Only that exact known scheme is
+  // accepted here — anything else falls back to the web origin — to avoid
+  // turning this into an open redirect.
+  const requestedRedirect = typeof body === "object" && body && "redirectTo" in body ? (body as { redirectTo?: unknown }).redirectTo : undefined;
+  const emailRedirectTo =
+    typeof requestedRedirect === "string" && requestedRedirect.startsWith("fraudshieldmobileapp://")
+      ? requestedRedirect
+      : `${origin}/auth/callback`;
+
   const { data: signUpData, error } = await supabase.auth.signUp({
     email: data.workEmail,
     password: data.password,
     options: {
-      emailRedirectTo: `${origin}/auth/callback`,
+      emailRedirectTo,
       data: {
         pending_org_registration: {
           orgName: data.orgName,
@@ -48,5 +58,11 @@ export async function POST(request: Request) {
     await ensureOrganizationProvisioned(supabase, signUpData.user);
   }
 
-  return NextResponse.json({ ok: true, needsEmailConfirmation: !signUpData.session });
+  return NextResponse.json({
+    ok: true,
+    needsEmailConfirmation: !signUpData.session,
+    // Only present when email confirmation is disabled for this project; lets
+    // mobile hydrate a session immediately instead of waiting on a deep link.
+    session: signUpData.session,
+  });
 }
