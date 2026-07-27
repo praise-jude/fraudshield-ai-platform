@@ -13,6 +13,7 @@ import AuditLogView from "@/components/views/AuditLogView";
 import IdentitySearchView from "@/components/views/IdentitySearchView";
 import IdentityProfilePanel from "@/components/views/IdentityProfilePanel";
 import WatchlistView from "@/components/views/WatchlistView";
+import ScamMessageAnalyzerView from "@/components/views/ScamMessageAnalyzerView";
 import {
   addWatchlistEntry,
   advanceCase,
@@ -57,6 +58,7 @@ const VIEW_TITLES: Record<View, string> = {
   reports: "Reports",
   audit: "Audit Log",
   identities: "Identity Search",
+  scam_scanner: "Scam Message Analyzer",
 };
 
 export default function DashboardClient({ role, userName, userInitials }: DashboardClientProps) {
@@ -351,6 +353,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
           )}
           {activeView === "audit" && <AuditLogView entries={auditEntries} loading={auditLoading} />}
           {activeView === "identities" && <IdentitySearchView onSelectIdentity={setOpenIdentity} />}
+          {activeView === "scam_scanner" && <ScamMessageAnalyzerView />}
         </div>
       </div>
 

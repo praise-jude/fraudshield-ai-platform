@@ -323,6 +323,7 @@ export const NAV_DEFS: { id: string; label: string; icon: string; permission: Pe
   { id: "transactions", label: "Transactions", icon: "fa-solid fa-arrow-right-arrow-left", permission: "view:transactions" },
   { id: "cases", label: "Case Management", icon: "fa-solid fa-folder-open", permission: "view:cases" },
   { id: "identities", label: "Identity Search", icon: "fa-solid fa-user-magnifying-glass", permission: "view:identities" },
+  { id: "scam_scanner", label: "Scam Message Analyzer", icon: "fa-solid fa-message-exclamation", permission: "use:scam_scanner" },
   { id: "rules", label: "Rules Engine", icon: "fa-solid fa-list-check", permission: "view:rules" },
   { id: "watchlist", label: "Blacklist / Whitelist", icon: "fa-solid fa-ban", permission: "view:watchlist" },
   { id: "reports", label: "Reports", icon: "fa-solid fa-file-lines", permission: "view:reports" },
