@@ -1,13 +1,44 @@
 import "server-only";
-import { createClient } from "@/lib/supabase/server";
+import { headers } from "next/headers";
+import { createClient as createServerClient } from "@/lib/supabase/server";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
 import { hasPermission, unauthorized, forbidden, type AuthedUser, type Permission } from "@/lib/permissions";
 import { NextResponse } from "next/server";
 
+/**
+ * Mobile clients (no browser cookies) authenticate with a bare
+ * `Authorization: Bearer <supabase access token>` header instead. This is
+ * checked first and, if present, validated directly against Supabase's auth
+ * server with no cookie involvement at all. Absent a bearer token, this
+ * falls straight back to the existing cookie-based web session — the web
+ * app's behavior is unchanged either way.
+ */
+async function getBearerUser() {
+  const authHeader = (await headers()).get("authorization");
+  if (!authHeader?.startsWith("Bearer ")) return null;
+  const token = authHeader.slice("Bearer ".length).trim();
+  if (!token) return null;
+
+  // The Authorization header set here applies to every request this client
+  // instance makes — including the table queries below — so PostgREST/RLS
+  // correctly evaluates auth.uid() as this token's user, not anonymous.
+  const supabase = createSupabaseClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+    { global: { headers: { Authorization: `Bearer ${token}` } } }
+  );
+  const { data, error } = await supabase.auth.getUser(token);
+  if (error || !data.user) return null;
+
+  return { supabase, user: data.user };
+}
+
 export async function getAuthedUser(): Promise<AuthedUser | null> {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  const bearer = await getBearerUser();
+  const supabase = bearer ? bearer.supabase : await createServerClient();
+  const user = bearer
+    ? bearer.user
+    : (await supabase.auth.getUser()).data.user;
   if (!user) return null;
 
   const { data: profile } = await supabase
