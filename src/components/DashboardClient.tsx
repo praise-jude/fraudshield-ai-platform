@@ -10,6 +10,7 @@ import CasesView from "@/components/views/CasesView";
 import RulesView from "@/components/views/RulesView";
 import ReportsView from "@/components/views/ReportsView";
 import AuditLogView from "@/components/views/AuditLogView";
+import SecurityCenterView from "@/components/views/SecurityCenterView";
 import IdentitySearchView from "@/components/views/IdentitySearchView";
 import IdentityProfilePanel from "@/components/views/IdentityProfilePanel";
 import WatchlistView from "@/components/views/WatchlistView";
@@ -59,6 +60,7 @@ const VIEW_TITLES: Record<View, string> = {
   audit: "Audit Log",
   identities: "Identity Search",
   scam_scanner: "Scam Message Analyzer",
+  security: "Security Center",
 };
 
 export default function DashboardClient({ role, userName, userInitials }: DashboardClientProps) {
@@ -99,7 +101,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   }, []);
 
   useEffect(() => {
-    if (activeView !== "audit") return;
+    if (activeView !== "audit" && activeView !== "security") return;
     let cancelled = false;
     setAuditLoading(true);
     getAuditLogs()
@@ -352,6 +354,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
             <ReportsView reports={REPORT_DEFS as Report[]} onExport={handleExportReport} />
           )}
           {activeView === "audit" && <AuditLogView entries={auditEntries} loading={auditLoading} />}
+          {activeView === "security" && <SecurityCenterView entries={auditEntries} loading={auditLoading} />}
           {activeView === "identities" && <IdentitySearchView onSelectIdentity={setOpenIdentity} />}
           {activeView === "scam_scanner" && <ScamMessageAnalyzerView />}
         </div>

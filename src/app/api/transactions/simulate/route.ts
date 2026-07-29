@@ -51,8 +51,33 @@ export async function POST() {
         actor_name: "System",
         detail: { riskScore: transaction.riskScore },
       });
+      // Best-effort push fan-out — never lets a notification failure affect
+      // the transaction/case that was already successfully recorded above.
+      notifyOrgOfNewCase(supabase, transaction).catch((err) => console.error("push notify failed", err));
     }
   }
 
   return NextResponse.json({ transaction, case: caseRecord });
+}
+
+async function notifyOrgOfNewCase(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  transaction: { id: string; customer: string; riskScore: number; amountDisplay: string }
+) {
+  const { data: tokens } = await supabase.rpc("fraudshield_org_push_tokens");
+  const pushTokens = ((tokens as { expo_push_token: string }[] | null) ?? []).map((t) => t.expo_push_token);
+  if (pushTokens.length === 0) return;
+
+  await fetch("https://exp.host/--/api/v2/push/send", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify(
+      pushTokens.map((to) => ({
+        to,
+        title: "New fraud case opened",
+        body: `${transaction.customer} · ${transaction.amountDisplay} · risk ${transaction.riskScore}`,
+        data: { txId: transaction.id },
+      }))
+    ),
+  });
 }

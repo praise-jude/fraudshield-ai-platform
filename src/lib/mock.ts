@@ -328,4 +328,5 @@ export const NAV_DEFS: { id: string; label: string; icon: string; permission: Pe
   { id: "watchlist", label: "Blacklist / Whitelist", icon: "fa-solid fa-ban", permission: "view:watchlist" },
   { id: "reports", label: "Reports", icon: "fa-solid fa-file-lines", permission: "view:reports" },
   { id: "audit", label: "Audit Log", icon: "fa-solid fa-clipboard-list", permission: "view:audit_log" },
+  { id: "security", label: "Security Center", icon: "fa-solid fa-shield-halved", permission: "view:audit_log" },
 ];

@@ -65,6 +65,42 @@ const CATEGORIES: ScamCategory[] = [
     weight: 20,
     patterns: [/\bclick here to verify\b/i, /\bconfirm your identity\b/i, /\bupdate your (billing|payment) (info|details)\b/i, /\bunusual (sign-?in|login) activity\b/i],
   },
+  {
+    code: "loan_scam",
+    label: "Advance-fee loan scam pattern",
+    weight: 28,
+    patterns: [/\bloan approved\b/i, /\bno collateral\b/i, /\bprocessing fee\b.*\bloan\b/i, /\binstant loan\b/i, /\bloan disbursed\b/i],
+  },
+  {
+    code: "marketplace_scam",
+    label: "Marketplace / fake buyer or seller pattern",
+    weight: 24,
+    patterns: [/\bship (before|first) payment\b/i, /\boverpay(ment)?\b.*\brefund\b/i, /\bpay (via|with) (gift card|crypto) for (this|the) item\b/i, /\bmeet at an unusual location\b/i],
+  },
+  {
+    code: "job_scam",
+    label: "Job / recruitment scam pattern",
+    weight: 26,
+    patterns: [/\bwork from home\b.*\b(earn|make)\b/i, /\bno experience (needed|required)\b.*\b(daily|weekly) pay\b/i, /\bregistration fee\b.*\bjob\b/i, /\bhiring immediately\b.*\btelegram\b/i],
+  },
+  {
+    code: "crypto_urgency",
+    label: "Crypto pump/urgency pattern",
+    weight: 30,
+    patterns: [/\bpump\b.*\bcoin\b/i, /\blimited (time )?presale\b/i, /\bmultiply your (crypto|btc|eth)\b/i, /\bsend crypto to double\b/i],
+  },
+  {
+    code: "fake_qr_code",
+    label: "Mentions scanning a QR code to claim/pay",
+    weight: 22,
+    patterns: [/\bscan (the |this )?qr code\b/i, /\bqr code\b.*\b(claim|verify|refund)\b/i],
+  },
+  {
+    code: "business_email_compromise",
+    label: "Business email compromise (BEC) pattern",
+    weight: 34,
+    patterns: [/\bupdate(d)? bank details\b/i, /\bnew payment instructions\b/i, /\burgent wire\b.*\bceo\b/i, /\bchange of (account|banking) details\b/i],
+  },
 ];
 
 function containsShortenedLink(text: string): boolean {

@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { riskBucket } from "@/lib/mock";
 import { addCaseNote, getCaseDetail } from "@/lib/apiClient";
 import type { CaseDetail, CaseResolution } from "@/lib/types";
+import EvidencePanel from "./EvidencePanel";
 
 interface CaseDetailPanelProps {
   txId: string;
@@ -19,11 +19,15 @@ const RESOLUTION_OPTIONS: { value: CaseResolution; label: string }[] = [
   { value: "resolved_legitimate", label: "Resolved — legitimate" },
 ];
 
-const EVENT_LABELS: Record<string, string> = {
-  case_created: "Case opened",
-  status_changed: "Status changed",
-  note_added: "Note added",
+const EVENT_META: Record<string, { label: string; icon: string }> = {
+  case_created: { label: "Case opened", icon: "fa-solid fa-folder-plus" },
+  status_changed: { label: "Status changed", icon: "fa-solid fa-arrows-rotate" },
+  note_added: { label: "Note added", icon: "fa-solid fa-note-sticky" },
 };
+
+function eventMeta(eventType: string) {
+  return EVENT_META[eventType] ?? { label: eventType, icon: "fa-solid fa-circle-dot" };
+}
 
 export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetailPanelProps) {
   const [detail, setDetail] = useState<CaseDetail | null>(null);
@@ -81,17 +85,10 @@ export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetail
               <div className="mt-0.5 text-[12.5px] text-[#6B7280]">
                 {detail.case.tx.country} · {detail.case.tx.device} · {detail.case.tx.ip}
               </div>
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {detail.case.tx.riskFactors.map((f) => (
-                  <span
-                    key={f.code}
-                    className="rounded-full px-2.5 py-1 text-[11px] font-semibold"
-                    style={{ background: riskBucket(detail.case.tx.riskScore).bg, color: riskBucket(detail.case.tx.riskScore).color }}
-                  >
-                    {f.label} (+{f.weight})
-                  </span>
-                ))}
-              </div>
+            </section>
+
+            <section>
+              <EvidencePanel riskScore={detail.case.tx.riskScore} riskFactors={detail.case.tx.riskFactors} />
             </section>
 
             {detail.case.status === "new" && (
@@ -149,16 +146,20 @@ export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetail
 
             <section>
               <h3 className="mb-2 text-xs font-bold uppercase tracking-wide text-[#6B7280]">Timeline</h3>
-              <div className="flex flex-col gap-2">
-                {detail.events.map((ev) => (
-                  <div key={ev.id} className="flex justify-between text-sm">
-                    <span className="text-[#374151] dark:text-white/80">
-                      {EVENT_LABELS[ev.eventType] ?? ev.eventType}
-                      {ev.actorName ? ` · ${ev.actorName}` : ""}
-                    </span>
-                    <span className="text-[#9CA3AF]">{new Date(ev.createdAt).toLocaleTimeString()}</span>
-                  </div>
-                ))}
+              <div className="flex flex-col gap-3">
+                {detail.events.map((ev) => {
+                  const meta = eventMeta(ev.eventType);
+                  return (
+                    <div key={ev.id} className="flex items-center justify-between gap-3 text-sm">
+                      <span className="flex items-center gap-2 text-[#374151] dark:text-white/80">
+                        <i className={meta.icon} style={{ color: "#9CA3AF", fontSize: 12 }} />
+                        {meta.label}
+                        {ev.actorName ? ` · ${ev.actorName}` : ""}
+                      </span>
+                      <span className="text-[#9CA3AF]">{new Date(ev.createdAt).toLocaleTimeString()}</span>
+                    </div>
+                  );
+                })}
               </div>
             </section>
 

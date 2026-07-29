@@ -7,7 +7,8 @@ export type View =
   | "reports"
   | "audit"
   | "identities"
-  | "scam_scanner";
+  | "scam_scanner"
+  | "security";
 
 export interface RiskFactor {
   code: string;
