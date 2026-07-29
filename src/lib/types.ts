@@ -150,3 +150,20 @@ export interface IdentityProfile {
   cases: CaseRecord[];
   relatedIdentities: RelatedIdentity[];
 }
+
+// Session-only — never persisted. See src/lib/identityVerification.ts.
+export interface IdentityVerificationResult {
+  firstName: string | null;
+  middleName: string | null;
+  lastName: string | null;
+  phone: string | null;
+  email: string | null;
+  dob: string | null;
+  gender: string | null;
+  stateOfOrigin: string | null;
+  stateOfResidence: string | null;
+  nationality: string | null;
+  photo: string | null;
+  reportId: string | null;
+  status: string;
+}

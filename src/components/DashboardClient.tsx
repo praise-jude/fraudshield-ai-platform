@@ -67,6 +67,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   const visibleNav = useMemo(() => NAV_DEFS.filter((item) => hasPermission(role, item.permission)), [role]);
   const canSimulate = hasPermission(role, "simulate:transactions");
   const canViewIdentities = hasPermission(role, "view:identities");
+  const canVerifyIdentity = hasPermission(role, "verify:identity");
   const canManageWatchlist = hasPermission(role, "manage:watchlist");
 
   const [activeView, setActiveView] = useState<View>((visibleNav[0]?.id as View) ?? "overview");
@@ -365,6 +366,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
           customer={openIdentity}
           onClose={() => setOpenIdentity(null)}
           onSelectIdentity={setOpenIdentity}
+          canVerifyIdentity={canVerifyIdentity}
         />
       )}
 

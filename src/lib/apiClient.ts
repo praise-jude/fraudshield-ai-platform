@@ -6,6 +6,7 @@ import type {
   CaseResolution,
   IdentityProfile,
   IdentitySummary,
+  IdentityVerificationResult,
   Report,
   Rule,
   RuleType,
@@ -116,6 +117,14 @@ export function getIdentityProfile(customer: string): Promise<{ profile: Identit
   return fetch(`/api/identities/${encodeURIComponent(customer)}`).then((res) =>
     json<{ profile: IdentityProfile }>(res)
   );
+}
+
+export function verifyIdentity(nin: string, consent: boolean): Promise<{ result: IdentityVerificationResult }> {
+  return fetch("/api/identities/verify", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nin, consent }),
+  }).then((res) => json<{ result: IdentityVerificationResult }>(res));
 }
 
 export function getWatchlist(): Promise<{ entries: WatchlistEntry[] }> {
