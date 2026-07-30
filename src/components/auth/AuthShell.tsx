@@ -11,9 +11,8 @@ export default function AuthShell({
     <div className="flex min-h-screen items-center justify-center bg-[#F3F4F6] p-6 dark:bg-[#0B0F1A]">
       <div className="w-full max-w-md">
         <div className="mb-8 flex items-center justify-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#FF9300]">
-            <i className="fa-solid fa-shield-halved text-white" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static brand mark, not worth next/image's pipeline */}
+          <img src="/logo.png" alt="" className="h-9 w-9 rounded-lg" />
           <span className="text-lg font-extrabold text-[#1F2937] dark:text-white">
             FraudShield <span className="text-[#FF9300]">AI</span>
           </span>

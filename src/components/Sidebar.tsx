@@ -34,9 +34,8 @@ export default function Sidebar({ navItems, activeView, onNavigate, liveOn, onTo
         }`}
       >
         <div className="flex items-center gap-2.5 px-2">
-          <div className="flex h-[34px] w-[34px] flex-none items-center justify-center rounded-lg bg-[#FF9300]">
-            <i className="fa-solid fa-shield-halved text-[16px] text-white" />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- small static brand mark, not worth next/image's pipeline */}
+          <img src="/logo.png" alt="" className="h-[34px] w-[34px] flex-none rounded-lg" />
           <div className="text-[16px] font-extrabold leading-tight text-white">
             FraudShield <span className="text-[#FF9300]">AI</span>
           </div>
