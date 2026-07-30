@@ -41,7 +41,7 @@ export default function SignUpPage() {
         setServerError(typeof data.error === "string" ? data.error : "Please check the form for errors.");
         return;
       }
-      router.push(data.needsEmailConfirmation ? "/auth/verify-email" : "/");
+      router.push(data.needsEmailConfirmation ? "/auth/verify-email" : "/dashboard");
     } catch {
       setServerError("Something went wrong. Try again.");
     } finally {

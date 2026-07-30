@@ -35,7 +35,7 @@ export default function SignInPage() {
         setServerError(data.error ?? "Sign in failed");
         return;
       }
-      router.push("/");
+      router.push("/dashboard");
       router.refresh();
     } catch {
       setServerError("Something went wrong. Try again.");

@@ -15,7 +15,10 @@ export async function proxy(request: NextRequest) {
 
   const path = request.nextUrl.pathname;
   const isApi = path.startsWith("/api/");
-  const isPublic = PUBLIC_PATHS.some((p) => path.startsWith(p));
+  // "/" is the public marketing page (src/app/page.tsx) — it handles its own
+  // authed-user redirect to /dashboard, so it isn't in PUBLIC_PATHS' prefix
+  // match (that would also whitelist every /auth/* etc. via startsWith("/")).
+  const isPublic = path === "/" || PUBLIC_PATHS.some((p) => path.startsWith(p));
 
   // API routes always get a refreshed session cookie (so their own server
   // client sees it) but return 401 JSON via requireRole rather than a

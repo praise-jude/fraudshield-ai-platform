@@ -31,7 +31,7 @@ export default function ResetPasswordPage() {
         setServerError(error.message);
         return;
       }
-      router.push("/");
+      router.push("/dashboard");
     } finally {
       setLoading(false);
     }
