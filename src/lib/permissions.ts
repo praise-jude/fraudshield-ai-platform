@@ -30,6 +30,7 @@ export const PERMISSIONS = [
   "manage:watchlist",
   "use:scam_scanner",
   "verify:identity",
+  "use:trust_network",
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -53,6 +54,7 @@ export const ROLE_PERMISSIONS: Record<Role, Set<Permission>> = {
     "manage:watchlist",
     "use:scam_scanner",
     "verify:identity",
+    "use:trust_network",
   ]),
   risk_manager: new Set<Permission>([
     "view:overview",
@@ -66,6 +68,7 @@ export const ROLE_PERMISSIONS: Record<Role, Set<Permission>> = {
     "manage:watchlist",
     "use:scam_scanner",
     "verify:identity",
+    "use:trust_network",
   ]),
   compliance_officer: new Set<Permission>([
     "view:overview",
@@ -77,6 +80,7 @@ export const ROLE_PERMISSIONS: Record<Role, Set<Permission>> = {
     "view:watchlist",
     "use:scam_scanner",
     "verify:identity",
+    "use:trust_network",
   ]),
   auditor: new Set<Permission>([
     "view:overview",
@@ -86,6 +90,7 @@ export const ROLE_PERMISSIONS: Record<Role, Set<Permission>> = {
     "view:identities",
     "view:watchlist",
     "use:scam_scanner",
+    "use:trust_network",
   ]),
   customer_support: new Set<Permission>(["view:overview", "view:cases"]),
   read_only: new Set<Permission>([
@@ -97,6 +102,7 @@ export const ROLE_PERMISSIONS: Record<Role, Set<Permission>> = {
     "view:identities",
     "view:watchlist",
     "use:scam_scanner",
+    "use:trust_network",
   ]),
 };
 

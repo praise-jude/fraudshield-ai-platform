@@ -8,7 +8,8 @@ export type View =
   | "audit"
   | "identities"
   | "scam_scanner"
-  | "security";
+  | "security"
+  | "trust_network";
 
 export interface RiskFactor {
   code: string;
@@ -166,4 +167,63 @@ export interface IdentityVerificationResult {
   photo: string | null;
   reportId: string | null;
   status: string;
+}
+
+// --- Global Trust Passport network — the only PUBLIC data in this app -----
+
+export type TrustSubjectType = "individual" | "business";
+
+export interface TrustEvent {
+  id: number;
+  eventType: "passport_created" | "identity_verified" | "business_registered" | "report_disputed" | "report_resolved";
+  detail: Record<string, unknown> | null;
+  createdAt: string;
+}
+
+export type ScamReportType =
+  | "phone"
+  | "website"
+  | "bank_account"
+  | "social_profile"
+  | "business"
+  | "job_offer"
+  | "investment_platform";
+
+export type ScamReportStatus = "pending" | "published" | "rejected" | "disputed";
+
+// Reporter identity is never included here — see the migration's RLS.
+export interface ScamReport {
+  id: string;
+  reportType: ScamReportType;
+  targetValue: string;
+  description: string | null;
+  country: string | null;
+  status: ScamReportStatus;
+  disputeStatement: string | null;
+  disputedAt: string | null;
+  createdAt: string;
+}
+
+export interface TrustPassport {
+  id: string;
+  subjectType: TrustSubjectType;
+  displayName: string;
+  publicSlug: string;
+  identityVerified: boolean;
+  identityVerifiedAt: string | null;
+  businessRegistrationOnFile: boolean;
+  createdAt: string;
+}
+
+export interface TrustPassportDetail {
+  passport: TrustPassport;
+  events: TrustEvent[];
+  reports: ScamReport[];
+  riskNarrative: string;
+}
+
+export interface TrustMapEntry {
+  country: string;
+  reportType: ScamReportType;
+  count: number;
 }

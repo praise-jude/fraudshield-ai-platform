@@ -15,6 +15,7 @@ import IdentitySearchView from "@/components/views/IdentitySearchView";
 import IdentityProfilePanel from "@/components/views/IdentityProfilePanel";
 import WatchlistView from "@/components/views/WatchlistView";
 import ScamMessageAnalyzerView from "@/components/views/ScamMessageAnalyzerView";
+import TrustNetworkView from "@/components/views/TrustNetworkView";
 import {
   addWatchlistEntry,
   advanceCase,
@@ -61,6 +62,7 @@ const VIEW_TITLES: Record<View, string> = {
   identities: "Identity Search",
   scam_scanner: "Scam Message Analyzer",
   security: "Security Center",
+  trust_network: "Trust Network",
 };
 
 export default function DashboardClient({ role, userName, userInitials }: DashboardClientProps) {
@@ -68,6 +70,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   const canSimulate = hasPermission(role, "simulate:transactions");
   const canViewIdentities = hasPermission(role, "view:identities");
   const canVerifyIdentity = hasPermission(role, "verify:identity");
+  const canClaimBusinessPassport = role === "owner" || role === "administrator";
   const canManageWatchlist = hasPermission(role, "manage:watchlist");
 
   const [activeView, setActiveView] = useState<View>((visibleNav[0]?.id as View) ?? "overview");
@@ -358,6 +361,9 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
           {activeView === "security" && <SecurityCenterView entries={auditEntries} loading={auditLoading} />}
           {activeView === "identities" && <IdentitySearchView onSelectIdentity={setOpenIdentity} />}
           {activeView === "scam_scanner" && <ScamMessageAnalyzerView />}
+          {activeView === "trust_network" && (
+            <TrustNetworkView canClaimBusiness={canClaimBusinessPassport} canVerifyIdentity={canVerifyIdentity} />
+          )}
         </div>
       </div>
 

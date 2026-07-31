@@ -8,6 +8,9 @@ const PUBLIC_PATHS = [
   "/auth/forgot-password",
   "/auth/reset-password",
   "/auth/callback",
+  // Trust Passport pages are deliberately public — anyone can view a
+  // published passport or the fraud map without an account.
+  "/trust",
 ];
 
 export async function proxy(request: NextRequest) {

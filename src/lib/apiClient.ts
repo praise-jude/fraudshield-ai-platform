@@ -10,7 +10,11 @@ import type {
   Report,
   Rule,
   RuleType,
+  ScamReportType,
   Transaction,
+  TrustMapEntry,
+  TrustPassportDetail,
+  TrustSubjectType,
   WatchlistEntry,
   WatchlistEntryType,
   WatchlistType,
@@ -146,4 +150,54 @@ export function addWatchlistEntry(fields: {
 
 export function removeWatchlistEntry(id: number): Promise<{ ok: true }> {
   return fetch(`/api/watchlist/${id}`, { method: "DELETE" }).then((res) => json<{ ok: true }>(res));
+}
+
+export function getMyTrustPassport(): Promise<{ publicSlug: string | null }> {
+  return fetch("/api/trust/passports/me").then((res) => json<{ publicSlug: string | null }>(res));
+}
+
+export function claimTrustPassport(fields: {
+  subjectType: TrustSubjectType;
+  displayName: string;
+}): Promise<{ publicSlug: string }> {
+  return fetch("/api/trust/passports", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(fields),
+  }).then((res) => json<{ publicSlug: string }>(res));
+}
+
+export function getTrustPassport(slug: string): Promise<TrustPassportDetail> {
+  return fetch(`/api/trust/passports/${encodeURIComponent(slug)}`).then((res) => json<TrustPassportDetail>(res));
+}
+
+export function linkIdentityVerificationToPassport(slug: string): Promise<{ ok: true }> {
+  return fetch(`/api/trust/passports/${encodeURIComponent(slug)}/link-verification`, { method: "POST" }).then(
+    (res) => json<{ ok: true }>(res)
+  );
+}
+
+export function submitScamReport(fields: {
+  reportType: ScamReportType;
+  targetValue: string;
+  description?: string;
+  country?: string;
+}): Promise<{ id: string; status: string }> {
+  return fetch("/api/trust/reports", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(fields),
+  }).then((res) => json<{ id: string; status: string }>(res));
+}
+
+export function disputeScamReport(id: string, statement: string): Promise<{ ok: true }> {
+  return fetch(`/api/trust/reports/${encodeURIComponent(id)}/dispute`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ statement }),
+  }).then((res) => json<{ ok: true }>(res));
+}
+
+export function getTrustMap(): Promise<{ entries: TrustMapEntry[] }> {
+  return fetch("/api/trust/map").then((res) => json<{ entries: TrustMapEntry[] }>(res));
 }
