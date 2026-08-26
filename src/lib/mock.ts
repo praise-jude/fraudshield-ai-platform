@@ -1,4 +1,4 @@
-import type { RiskBucketMeta, RiskFactor, Rule, Transaction, WatchlistEntry } from "./types";
+import type { RiskBucketMeta, RiskFactor, Rule, Transaction, WatchlistEntry, WatchlistEntryType } from "./types";
 import type { Permission } from "./permissions";
 
 interface WeightedDef {
@@ -171,7 +171,14 @@ export function scoreTransaction(
     factors.push({ code: "unrecognized_device", label: `Unrecognized device type: ${raw.device}`, weight: 28 });
   }
 
-  const entryValue = { customer: raw.customer, device: raw.device, ip: raw.ip } as const;
+  // phone/imei watchlist entries aren't matched against transactions (there's
+  // no phone/IMEI field on a transaction to compare against) — they're for
+  // the Watchlist view's manual quick-check only.
+  const entryValue: Partial<Record<WatchlistEntryType, string>> = {
+    customer: raw.customer,
+    device: raw.device,
+    ip: raw.ip,
+  };
   for (const entry of watchlist) {
     if (entryValue[entry.entryType] !== entry.value) continue;
     if (entry.listType === "blacklist") {

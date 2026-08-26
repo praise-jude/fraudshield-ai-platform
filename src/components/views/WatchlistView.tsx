@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { isValidImei } from "@/lib/imei";
 import type { WatchlistEntry, WatchlistEntryType, WatchlistType } from "@/lib/types";
 
 interface WatchlistViewProps {
@@ -18,6 +19,8 @@ const ENTRY_TYPE_OPTIONS: { value: WatchlistEntryType; label: string }[] = [
   { value: "customer", label: "Customer name" },
   { value: "device", label: "Device" },
   { value: "ip", label: "IP address" },
+  { value: "phone", label: "Phone number" },
+  { value: "imei", label: "IMEI" },
 ];
 
 const EMPTY_FORM = { entryType: "customer" as WatchlistEntryType, value: "", reason: "" };
@@ -44,8 +47,10 @@ function ListSection({
   const [adding, setAdding] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
 
+  const imeiInvalid = form.entryType === "imei" && form.value.trim().length > 0 && !isValidImei(form.value);
+
   function submit() {
-    if (!form.value.trim()) return;
+    if (!form.value.trim() || imeiInvalid) return;
     onAdd({ listType, entryType: form.entryType, value: form.value.trim(), reason: form.reason.trim() || undefined });
     setForm(EMPTY_FORM);
     setAdding(false);
@@ -118,7 +123,14 @@ function ListSection({
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label>Value</Label>
-                <Input value={form.value} onChange={(e) => setForm({ ...form, value: e.target.value })} />
+                <Input
+                  value={form.value}
+                  onChange={(e) => setForm({ ...form, value: e.target.value })}
+                  placeholder={form.entryType === "imei" ? "15-digit IMEI" : undefined}
+                />
+                {imeiInvalid && (
+                  <p className="text-[11.5px] text-[#EF4444]">Not a valid IMEI (expected 15 digits, valid checksum).</p>
+                )}
               </div>
             </div>
             <div className="flex flex-col gap-1.5">
@@ -126,7 +138,12 @@ function ListSection({
               <Input value={form.reason} onChange={(e) => setForm({ ...form, reason: e.target.value })} />
             </div>
             <div className="flex gap-2">
-              <Button style={{ background: accentColor }} className="hover:opacity-90" onClick={submit}>
+              <Button
+                style={{ background: accentColor }}
+                className="hover:opacity-90"
+                onClick={submit}
+                disabled={imeiInvalid}
+              >
                 Add to {title.toLowerCase()}
               </Button>
               <Button variant="outline" onClick={() => setAdding(false)}>
@@ -147,12 +164,62 @@ function ListSection({
   );
 }
 
+function QuickCheck({ entries }: { entries: WatchlistEntry[] }) {
+  const [query, setQuery] = useState("");
+  const normalized = query.trim().toLowerCase();
+
+  const matches = useMemo(() => {
+    if (!normalized) return [];
+    return entries.filter((e) => e.value.toLowerCase() === normalized);
+  }, [entries, normalized]);
+
+  const imeiHint = normalized.length > 0 && /^\d+$/.test(normalized) && !isValidImei(normalized);
+
+  return (
+    <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-5 dark:border-white/10 dark:bg-white/5">
+      <div className="mb-1 text-[15px] font-bold text-[#1F2937] dark:text-white">Quick check</div>
+      <p className="mb-3 text-[12.5px] text-[#6B7280]">
+        Check a customer name, device, IP, phone number, or IMEI against your organization&apos;s own
+        watchlist — no external lookup, just what you&apos;ve already flagged.
+      </p>
+      <Input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Enter a value to check…"
+        className="mb-3"
+      />
+
+      {normalized && matches.length === 0 && (
+        <div className="flex items-center gap-2 text-[13px] text-[#6B7280]">
+          <i className="fa-solid fa-circle-info" />
+          Not on your watchlist.
+          {imeiHint && <span className="text-[#9CA3AF]"> (also not a valid IMEI format)</span>}
+        </div>
+      )}
+      {matches.map((m) => (
+        <div
+          key={m.id}
+          className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px] font-semibold"
+          style={{
+            background: m.listType === "blacklist" ? "#FDEBEB" : "#E9F9EE",
+            color: m.listType === "blacklist" ? "#EF4444" : "#22C55E",
+          }}
+        >
+          <i className={`fa-solid ${m.listType === "blacklist" ? "fa-triangle-exclamation" : "fa-circle-check"}`} />
+          On your {m.listType} {m.reason && <>&middot; {m.reason}</>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function WatchlistView({ entries, canManage, onAdd, onRemove }: WatchlistViewProps) {
   const blacklist = entries.filter((e) => e.listType === "blacklist");
   const whitelist = entries.filter((e) => e.listType === "whitelist");
 
   return (
     <div className="flex max-w-[820px] flex-col gap-8">
+      <QuickCheck entries={entries} />
       <ListSection
         listType="blacklist"
         title="Blacklist"

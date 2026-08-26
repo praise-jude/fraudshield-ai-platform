@@ -125,7 +125,7 @@ export interface RelatedIdentity {
 }
 
 export type WatchlistType = "blacklist" | "whitelist";
-export type WatchlistEntryType = "customer" | "device" | "ip";
+export type WatchlistEntryType = "customer" | "device" | "ip" | "phone" | "imei";
 
 export interface WatchlistEntry {
   id: number;

@@ -2,10 +2,11 @@ import { NextResponse } from "next/server";
 import { requireRole, isAuthedUser } from "@/lib/authGuard";
 import { createClient } from "@/lib/supabase/server";
 import { rowToWatchlistEntry, type WatchlistRow } from "@/lib/rows";
+import { isValidImei } from "@/lib/imei";
 import type { WatchlistEntryType, WatchlistType } from "@/lib/types";
 
 const VALID_LIST_TYPES: WatchlistType[] = ["blacklist", "whitelist"];
-const VALID_ENTRY_TYPES: WatchlistEntryType[] = ["customer", "device", "ip"];
+const VALID_ENTRY_TYPES: WatchlistEntryType[] = ["customer", "device", "ip", "phone", "imei"];
 
 export async function GET() {
   const authed = await requireRole("view:watchlist");
@@ -39,6 +40,10 @@ export async function POST(request: Request) {
 
   if (!VALID_LIST_TYPES.includes(listType) || !VALID_ENTRY_TYPES.includes(entryType) || !value) {
     return NextResponse.json({ error: "listType, entryType, and value are required" }, { status: 400 });
+  }
+
+  if (entryType === "imei" && !isValidImei(value)) {
+    return NextResponse.json({ error: "That doesn't look like a valid IMEI (expected 15 digits, valid checksum)" }, { status: 400 });
   }
 
   const supabase = await createClient();
