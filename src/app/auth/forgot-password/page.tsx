@@ -30,7 +30,12 @@ export default function ForgotPasswordPage() {
         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
       });
       if (error) {
-        setServerError(error.message);
+        // A 5xx (usually the email failing to send) carries no message, only "{}".
+        setServerError(
+          error.message && error.message !== "{}"
+            ? error.message
+            : "We couldn't send the reset email. Please try again later."
+        );
         return;
       }
       setSent(true);

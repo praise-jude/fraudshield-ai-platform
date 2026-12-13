@@ -36,7 +36,7 @@ export default function Sidebar({ navItems, activeView, onNavigate, liveOn, onTo
     <>
       {open && <div onClick={onClose} className="fixed inset-0 z-30 bg-black/50 md:hidden" aria-hidden />}
       <aside
-        className={`fixed inset-y-0 left-0 z-40 flex w-[240px] flex-none flex-col gap-6 bg-night-deep p-4 py-5 transition-[transform,visibility] duration-200 md:visible md:static md:z-auto md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-40 flex w-[248px] flex-none flex-col gap-3 bg-night-deep p-3 transition-[transform,visibility] duration-200 md:visible md:static md:z-auto md:translate-x-0 ${
           open ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
@@ -48,10 +48,10 @@ export default function Sidebar({ navItems, activeView, onNavigate, liveOn, onTo
           </div>
         </div>
 
-        <nav className="-mx-1 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1">
+        <nav className="-mx-1 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-1">
           {grouped.map((group) => (
-            <div key={group.title} className="flex flex-col gap-0.5">
-              <div className="px-3 pb-1 text-[12px] font-medium text-white/40">{group.title}</div>
+            <div key={group.title} className="flex flex-col">
+              <div className="px-3 pb-0.5 text-[11.5px] font-medium text-white/40">{group.title}</div>
               {group.items.map((item) => {
                 const active = item.id === activeView;
                 return (
@@ -63,7 +63,7 @@ export default function Sidebar({ navItems, activeView, onNavigate, liveOn, onTo
                       onNavigate(item.id as View);
                       onClose();
                     }}
-                    className={`flex cursor-pointer items-center gap-3 rounded-lg px-3 py-2 text-left text-[13.5px] transition-colors focus-visible:outline-2 focus-visible:outline-brand ${
+                    className={`flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-1.5 text-left text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-brand ${
                       active ? "bg-white/10 font-semibold text-white" : "font-medium text-white/65 hover:bg-white/5 hover:text-white"
                     }`}
                   >
@@ -77,7 +77,7 @@ export default function Sidebar({ navItems, activeView, onNavigate, liveOn, onTo
         </nav>
 
         {onToggleLive && (
-          <div className="flex items-center justify-between gap-2 border-t border-white/10 px-2 pt-4 text-[12px] font-semibold">
+          <div className="flex items-center justify-between gap-2 border-t border-white/10 px-2 pt-3 text-[12px] font-semibold">
             <div className="flex items-center gap-2 text-white/70">
               <span className={`h-2 w-2 rounded-full ${liveOn ? "animate-rm-pulse bg-success" : "bg-ink-400"}`} />
               {liveOn ? "Live feed" : "Feed paused"}
