@@ -11,6 +11,8 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { forgotPasswordSchema, type ForgotPasswordInput } from "@/lib/validation/auth";
 import { createClient } from "@/lib/supabase/client";
 
+const SEND_FAILED = "We couldn't send the reset email. Please try again later.";
+
 export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -30,15 +32,14 @@ export default function ForgotPasswordPage() {
         redirectTo: `${window.location.origin}/auth/callback?next=/auth/reset-password`,
       });
       if (error) {
-        // A 5xx (usually the email failing to send) carries no message, only "{}".
-        setServerError(
-          error.message && error.message !== "{}"
-            ? error.message
-            : "We couldn't send the reset email. Please try again later."
-        );
+        // Server and network errors (usually the email failing to send) have nothing useful to show.
+        const serverSide = !error.status || error.status >= 500;
+        setServerError(serverSide ? SEND_FAILED : error.message);
         return;
       }
       setSent(true);
+    } catch {
+      setServerError(SEND_FAILED);
     } finally {
       setLoading(false);
     }

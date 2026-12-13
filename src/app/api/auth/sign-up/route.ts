@@ -49,9 +49,9 @@ export async function POST(request: Request) {
 
   if (error) {
     console.error("Sign-up failed", { status: error.status, code: error.code, message: error.message });
-    // A 5xx from the auth service (often the confirmation email failing to send)
-    // arrives with no usable message, only "{}".
-    if (!error.message || error.message === "{}") {
+    // A 5xx from the auth service is usually the confirmation email failing to
+    // send; its message is missing or means nothing to the person registering.
+    if (!error.status || error.status >= 500) {
       return NextResponse.json(
         {
           error: `We couldn't finish your registration (error ${error.status ?? "unknown"}). Wait a few minutes and try again. If you registered before, sign in or reset your password.`,

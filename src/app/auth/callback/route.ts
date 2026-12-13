@@ -5,7 +5,9 @@ import { ensureOrganizationProvisioned } from "@/lib/orgProvisioning";
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
-  const next = url.searchParams.get("next") ?? "/dashboard";
+  // Only ever redirect within this site, whatever `next` asks for.
+  const requested = new URL(url.searchParams.get("next") ?? "/dashboard", url.origin);
+  const next = requested.origin === url.origin ? requested : new URL("/dashboard", url.origin);
 
   if (code) {
     const supabase = await createClient();
@@ -26,7 +28,7 @@ export async function GET(request: Request) {
         event_type: "email_verified",
       });
 
-      return NextResponse.redirect(new URL(next, url.origin));
+      return NextResponse.redirect(next);
     }
   }
 

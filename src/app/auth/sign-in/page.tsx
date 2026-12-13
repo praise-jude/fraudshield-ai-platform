@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,10 +13,20 @@ import { signInSchema, type SignInInput } from "@/lib/validation/auth";
 
 const REMEMBERED_EMAIL_KEY = "fraudshield:remembered-email";
 
+// /auth/callback sends failed email links here with ?error=verification_failed.
+const subscribeToNothing = () => () => {};
+const readLinkFailed = () => new URLSearchParams(window.location.search).get("error") === "verification_failed";
+
 export default function SignInPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const linkFailed = useSyncExternalStore(subscribeToNothing, readLinkFailed, () => false);
+  const message =
+    serverError ??
+    (linkFailed
+      ? "That link didn't work. It may have expired or been opened in a different browser. Request a new one."
+      : null);
   const {
     register,
     handleSubmit,
@@ -59,9 +69,9 @@ export default function SignInPage() {
 
   return (
     <AuthShell title="Sign in" subtitle="Access your organization's fraud monitoring dashboard">
-      {serverError && (
+      {message && (
         <Alert variant="destructive" className="mb-4">
-          <AlertDescription>{serverError}</AlertDescription>
+          <AlertDescription>{message}</AlertDescription>
         </Alert>
       )}
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
