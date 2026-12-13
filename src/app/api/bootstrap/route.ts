@@ -12,7 +12,7 @@ export async function GET() {
 
   const supabase = await createClient();
 
-  const [{ data: txRows }, { data: ruleRows }] = await Promise.all([
+  const [{ data: txRows }, { data: ruleRows }, { data: existingCaseRows }] = await Promise.all([
     supabase
       .from("fraudshield_transactions")
       .select("*")
@@ -20,6 +20,12 @@ export async function GET() {
       .order("created_at", { ascending: false })
       .limit(60),
     supabase.from("fraudshield_rules").select("*").eq("org_id", orgId).order("name"),
+    supabase
+      .from("fraudshield_cases")
+      .select("tx_id, status, resolution, tx:fraudshield_transactions(*)")
+      .eq("org_id", orgId)
+      .order("created_at", { ascending: false })
+      .limit(20),
   ]);
 
   let rules: Rule[] = (ruleRows as RuleRow[] | null)?.map(rowToRule) ?? [];
@@ -51,14 +57,7 @@ export async function GET() {
     if (!error) transactions = seeded;
   }
 
-  const { data: caseRows } = await supabase
-    .from("fraudshield_cases")
-    .select("tx_id, status, resolution, tx:fraudshield_transactions(*)")
-    .eq("org_id", orgId)
-    .order("created_at", { ascending: false })
-    .limit(20);
-
-  let cases: CaseRecord[] = ((caseRows as CaseRow[] | null) ?? []).map(rowToCase).filter((c): c is CaseRecord => c !== null);
+  let cases: CaseRecord[] = ((existingCaseRows as unknown as CaseRow[] | null) ?? []).map(rowToCase).filter((c): c is CaseRecord => c !== null);
 
   if (cases.length === 0 && transactions.length > 0) {
     const highRisk = transactions.filter((t) => t.riskScore > 60).slice(0, 5);

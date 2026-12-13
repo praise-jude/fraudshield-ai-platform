@@ -48,5 +48,14 @@ export default async function DashboardPage() {
     .slice(0, 2)
     .toUpperCase();
 
-  return <DashboardClient role={profile.role as Role} userName={userName} userInitials={userInitials} />;
+  const { data: isPlatformAdmin } = await supabase.rpc("fraudshield_is_platform_admin");
+
+  return (
+    <DashboardClient
+      role={profile.role as Role}
+      userName={userName}
+      userInitials={userInitials}
+      isPlatformAdmin={Boolean(isPlatformAdmin)}
+    />
+  );
 }

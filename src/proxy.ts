@@ -25,6 +25,15 @@ export async function proxy(request: NextRequest) {
   // match (that would also whitelist every /auth/* etc. via startsWith("/")).
   const isPublic = path === "/" || PUBLIC_PATHS.some((p) => path.startsWith(p));
 
+  if (user && path === "/") {
+    const url = request.nextUrl.clone();
+    url.pathname = "/dashboard";
+    const redirect = NextResponse.redirect(url);
+    // Keep any session cookies that were just refreshed.
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    return redirect;
+  }
+
   // API routes always get a refreshed session cookie (so their own server
   // client sees it) but return 401 JSON via requireRole rather than a
   // redirect — handled per-route, not here.
@@ -38,5 +47,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
+  matcher: ["/((?!_next/static|_next/image|robots.txt|sitemap.xml|opengraph-image|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico)$).*)"],
 };

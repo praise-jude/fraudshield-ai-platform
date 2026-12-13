@@ -17,9 +17,10 @@ interface TopbarProps {
   userInitials: string;
   onOpenSidebar: () => void;
   onOpenCases?: () => void;
+  isPlatformAdmin?: boolean;
 }
 
-export default function Topbar({ title, activeAlertsCount, userName, userInitials, onOpenSidebar, onOpenCases }: TopbarProps) {
+export default function Topbar({ title, activeAlertsCount, userName, userInitials, onOpenSidebar, onOpenCases, isPlatformAdmin }: TopbarProps) {
   const router = useRouter();
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -75,6 +76,12 @@ export default function Topbar({ title, activeAlertsCount, userName, userInitial
             <div className="hidden text-[13px] font-semibold text-ink-800 sm:block dark:text-white">{userName}</div>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">
+            {isPlatformAdmin && (
+              <DropdownMenuItem onClick={() => router.push("/admin")}>
+                <i className="fa-solid fa-user-shield mr-2" />
+                Admin control center
+              </DropdownMenuItem>
+            )}
             <DropdownMenuItem onClick={handleSignOut}>
               <i className="fa-solid fa-right-from-bracket mr-2" />
               Sign out

@@ -4,6 +4,7 @@ import BankLetter from "./BankLetter";
 import MessageChecker from "./MessageChecker";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/check" },
   title: "Check a message before you pay | FraudShield AI",
   description: "Paste a suspicious SMS, WhatsApp or email message and see its warning signs. Free, no account needed.",
 };

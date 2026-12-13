@@ -49,6 +49,7 @@ interface DashboardClientProps {
   role: Role;
   userName: string;
   userInitials: string;
+  isPlatformAdmin?: boolean;
 }
 
 const VIEW_TITLES: Record<View, string> = {
@@ -65,7 +66,7 @@ const VIEW_TITLES: Record<View, string> = {
   trust_network: "Trust Network",
 };
 
-export default function DashboardClient({ role, userName, userInitials }: DashboardClientProps) {
+export default function DashboardClient({ role, userName, userInitials, isPlatformAdmin }: DashboardClientProps) {
   const visibleNav = useMemo(() => NAV_DEFS.filter((item) => hasPermission(role, item.permission)), [role]);
   const canSimulate = hasPermission(role, "simulate:transactions");
   const canViewIdentities = hasPermission(role, "view:identities");
@@ -304,6 +305,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
           activeAlertsCount={activeAlertsCount}
           userName={userName}
           userInitials={userInitials}
+          isPlatformAdmin={isPlatformAdmin}
           onOpenSidebar={() => setSidebarOpen(true)}
           onOpenCases={visibleNav.some((item) => item.id === "cases") ? () => setActiveView("cases") : undefined}
         />
