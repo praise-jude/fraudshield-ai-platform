@@ -61,7 +61,7 @@ export default function ResetPasswordPage() {
           register={register("confirmPassword")}
           error={errors.confirmPassword?.message}
         />
-        <Button type="submit" disabled={loading} className="bg-[#FF9300] hover:bg-[#000F9A]">
+        <Button type="submit" disabled={loading} className="bg-brand hover:bg-brand-deep">
           {loading ? "Saving…" : "Update password"}
         </Button>
       </form>

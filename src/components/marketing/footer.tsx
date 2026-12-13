@@ -38,7 +38,7 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#050B1F] pb-10 pt-16">
+    <footer className="border-t border-white/10 bg-navy-950 pb-10 pt-16">
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
           {COLUMNS.map((col) => (
@@ -62,7 +62,7 @@ export default function Footer() {
             {/* eslint-disable-next-line @next/next/no-img-element -- small static brand mark */}
             <img src="/logo.png" alt="" className="h-6 w-6 rounded-md" />
             <span className="text-sm font-bold text-white/70">
-              FraudShield <span className="text-[#FF9300]">AI</span>
+              FraudShield <span className="text-brand">AI</span>
             </span>
           </div>
           <p className="text-xs text-white/40">© {new Date().getFullYear()} FraudShield AI. All rights reserved.</p>

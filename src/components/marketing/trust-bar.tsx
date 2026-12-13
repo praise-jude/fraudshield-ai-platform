@@ -10,7 +10,7 @@ const SEGMENTS = [
 
 export default function TrustBar() {
   return (
-    <section className="border-y border-white/10 bg-[#050B1F] py-10">
+    <section className="border-y border-white/10 bg-navy-950 py-10">
       <div className="mx-auto max-w-6xl px-6">
         <p className="mb-6 text-center text-xs font-semibold uppercase tracking-[0.15em] text-white/40">
           Built for every industry fraud touches

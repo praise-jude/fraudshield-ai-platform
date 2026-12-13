@@ -58,7 +58,7 @@ export default function SignUpPage() {
       )}
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
         <div className="flex flex-col gap-4">
-          <h2 className="text-xs font-bold uppercase tracking-wide text-[#6B7280]">Organization</h2>
+          <h2 className="text-xs font-bold uppercase tracking-wide text-ink-500">Organization</h2>
           <FormField label="Organization name" htmlFor="orgName" register={register("orgName")} error={errors.orgName?.message} />
 
           <div className="flex flex-col gap-1.5">
@@ -106,8 +106,8 @@ export default function SignUpPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-[#E5E7EB] pt-5 dark:border-white/10">
-          <h2 className="text-xs font-bold uppercase tracking-wide text-[#6B7280]">Administrator</h2>
+        <div className="flex flex-col gap-4 border-t border-ink-200 pt-5 dark:border-white/10">
+          <h2 className="text-xs font-bold uppercase tracking-wide text-ink-500">Administrator</h2>
           <FormField label="Full name" htmlFor="fullName" register={register("fullName")} error={errors.fullName?.message} />
           <FormField
             label="Work email"
@@ -137,15 +137,15 @@ export default function SignUpPage() {
         </div>
 
         <div>
-          <label className="flex items-start gap-2 text-sm text-[#374151] dark:text-white/70">
+          <label className="flex items-start gap-2 text-sm text-ink-700 dark:text-white/70">
             <input type="checkbox" {...register("acceptTerms")} className="mt-0.5 h-4 w-4 rounded border-gray-300" />
             <span>
               I accept the{" "}
-              <a href="#" className="font-medium text-[#FF9300] hover:underline">
+              <a href="#" className="font-medium text-brand hover:underline">
                 Terms &amp; Conditions
               </a>{" "}
               and{" "}
-              <a href="#" className="font-medium text-[#FF9300] hover:underline">
+              <a href="#" className="font-medium text-brand hover:underline">
                 Privacy Policy
               </a>
             </span>
@@ -153,13 +153,13 @@ export default function SignUpPage() {
           {errors.acceptTerms && <p className="mt-1 text-xs text-red-600">{errors.acceptTerms.message}</p>}
         </div>
 
-        <Button type="submit" disabled={loading} className="bg-[#FF9300] hover:bg-[#000F9A]">
+        <Button type="submit" disabled={loading} className="bg-brand hover:bg-brand-deep">
           {loading ? "Creating account…" : "Create organization account"}
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-[#6B7280] dark:text-white/60">
+      <p className="mt-6 text-center text-sm text-ink-500 dark:text-white/60">
         Already have an account?{" "}
-        <Link href="/auth/sign-in" className="font-medium text-[#FF9300] hover:underline">
+        <Link href="/auth/sign-in" className="font-medium text-brand hover:underline">
           Sign in
         </Link>
       </p>

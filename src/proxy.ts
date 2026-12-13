@@ -8,6 +8,8 @@ const PUBLIC_PATHS = [
   "/auth/forgot-password",
   "/auth/reset-password",
   "/auth/callback",
+  // Free public scam checker, no account needed.
+  "/check",
   // Trust Passport pages are deliberately public — anyone can view a
   // published passport or the fraud map without an account.
   "/trust",

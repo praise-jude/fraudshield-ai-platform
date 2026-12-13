@@ -18,7 +18,7 @@ const TRADITIONAL = [
 
 export default function Comparison() {
   return (
-    <section className="bg-[#050B1F] py-24">
+    <section className="bg-navy-950 py-24">
       <div className="mx-auto max-w-5xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Why Choose FraudShield AI</h2>
@@ -27,7 +27,7 @@ export default function Comparison() {
 
         <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <RevealSection>
-            <div className="h-full rounded-2xl border border-[#22C55E]/25 bg-gradient-to-b from-[#22C55E]/[0.06] to-transparent p-7">
+            <div className="h-full rounded-2xl border border-success/25 bg-gradient-to-b from-success/[0.06] to-transparent p-7">
               <div className="mb-5 flex items-center gap-2.5">
                 {/* eslint-disable-next-line @next/next/no-img-element -- small static brand mark */}
                 <img src="/logo.png" alt="" className="h-7 w-7 rounded-md" />
@@ -36,7 +36,7 @@ export default function Comparison() {
               <ul className="flex flex-col gap-3.5">
                 {FRAUDSHIELD.map((item) => (
                   <li key={item} className="flex items-start gap-2.5 text-[14px] text-white/85">
-                    <i className="fa-solid fa-circle-check mt-0.5 flex-none text-[#22C55E]" />
+                    <i className="fa-solid fa-circle-check mt-0.5 flex-none text-success" />
                     {item}
                   </li>
                 ))}

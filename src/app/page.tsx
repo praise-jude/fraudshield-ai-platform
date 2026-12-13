@@ -10,7 +10,6 @@ import AiEngine from "@/components/marketing/ai-engine";
 import DashboardPreview from "@/components/marketing/dashboard-preview";
 import Industries from "@/components/marketing/industries";
 import Comparison from "@/components/marketing/comparison";
-import Testimonials from "@/components/marketing/testimonials";
 import Stats from "@/components/marketing/stats";
 import SecurityPractices from "@/components/marketing/security-practices";
 import PricingPreview from "@/components/marketing/pricing-preview";
@@ -48,7 +47,7 @@ export default async function LandingPage() {
   }
 
   return (
-    <div className="bg-[#050B1F]">
+    <div className="bg-navy-950">
       <Navbar />
       <Hero />
       <TrustBar />
@@ -58,7 +57,6 @@ export default async function LandingPage() {
       <DashboardPreview />
       <Industries />
       <Comparison />
-      <Testimonials />
       <Stats />
       <SecurityPractices />
       <PricingPreview />

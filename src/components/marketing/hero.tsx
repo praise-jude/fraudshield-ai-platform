@@ -10,19 +10,19 @@ const FLOATING_CARDS = [
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden bg-[#050B1F] pb-24 pt-20 md:pb-32 md:pt-28">
+    <section className="relative overflow-hidden bg-navy-950 pb-24 pt-20 md:pb-32 md:pt-28">
       {/* ambient glow */}
-      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-[#000F9A]/30 blur-[120px]" />
-      <div className="pointer-events-none absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-[#FF9300]/10 blur-[100px]" />
+      <div className="pointer-events-none absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-brand-deep/30 blur-[120px]" />
+      <div className="pointer-events-none absolute right-0 top-1/3 h-[400px] w-[400px] rounded-full bg-brand/10 blur-[100px]" />
 
       <div className="relative mx-auto max-w-5xl px-6 text-center">
         <div className="mx-auto mb-6 flex w-fit items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-semibold text-white/70 backdrop-blur">
-          <span className="h-1.5 w-1.5 animate-rm-pulse rounded-full bg-[#22C55E]" />
+          <span className="h-1.5 w-1.5 animate-rm-pulse rounded-full bg-success" />
           Real-time AI fraud detection
         </div>
 
         <h1 className="text-balance text-4xl font-extrabold leading-[1.1] tracking-tight text-white sm:text-5xl md:text-6xl">
-          Stop Fraud Before It <span className="bg-gradient-to-r from-[#3B82F6] via-[#60A5FA] to-[#22C55E] bg-clip-text text-transparent">Happens</span> with AI
+          Stop Fraud Before It <span className="bg-gradient-to-r from-info via-info-light to-success bg-clip-text text-transparent">Happens</span> with AI
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-balance text-lg leading-relaxed text-white/60">
@@ -33,7 +33,7 @@ export default function Hero() {
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
             href="/auth/sign-up"
-            className="w-full rounded-lg bg-[#FF9300] px-7 py-3.5 text-center text-[15px] font-bold text-[#050B1F] shadow-[0_0_30px_rgba(255,147,0,0.4)] transition hover:bg-[#ffa733] sm:w-auto"
+            className="w-full rounded-lg bg-brand px-7 py-3.5 text-center text-[15px] font-bold text-navy-950 shadow-[0_0_30px_rgba(255,147,0,0.4)] transition hover:bg-brand-light sm:w-auto"
           >
             Start Free — No Card Required
           </Link>
@@ -49,7 +49,7 @@ export default function Hero() {
 
       {/* illustration */}
       <div className="relative mx-auto mt-20 h-[320px] max-w-3xl px-6 sm:h-[380px]">
-        <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-[#000F9A] to-[#3B82F6] shadow-[0_0_80px_rgba(59,130,246,0.5)]">
+        <div className="absolute left-1/2 top-1/2 h-56 w-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-brand-deep to-info shadow-[0_0_80px_rgba(59,130,246,0.5)]">
           <div className="flex h-full w-full items-center justify-center">
             <i className="fa-solid fa-shield-halved text-6xl text-white/90" />
           </div>

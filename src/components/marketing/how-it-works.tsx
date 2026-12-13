@@ -9,7 +9,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-[#050B1F] py-24">
+    <section id="how-it-works" className="bg-navy-950 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">How It Works</h2>
@@ -21,10 +21,10 @@ export default function HowItWorks() {
           {STEPS.map((step, i) => (
             <RevealSection key={step.title} delay={i * 100}>
               <div className="relative flex flex-col items-center text-center">
-                <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-[#0B1230] shadow-[0_0_20px_rgba(59,130,246,0.3)]">
-                  <i className={`fa-solid ${step.icon} text-[16px] text-[#60A5FA]`} />
+                <div className="relative z-10 mb-5 flex h-12 w-12 items-center justify-center rounded-full border border-white/15 bg-navy-900 shadow-[0_0_20px_rgba(59,130,246,0.3)]">
+                  <i className={`fa-solid ${step.icon} text-[16px] text-info-light`} />
                 </div>
-                <div className="mb-1 text-xs font-bold uppercase tracking-wide text-[#FF9300]">Step {i + 1}</div>
+                <div className="mb-1 text-xs font-bold uppercase tracking-wide text-brand">Step {i + 1}</div>
                 <h3 className="text-[15px] font-bold text-white">{step.title}</h3>
                 <p className="mt-1.5 text-[13.5px] leading-relaxed text-white/55">{step.desc}</p>
               </div>

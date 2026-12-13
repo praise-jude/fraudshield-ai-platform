@@ -30,7 +30,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="bg-[#0B1230] py-24">
+    <section id="faq" className="bg-navy-900 py-24">
       <div className="mx-auto max-w-3xl px-6">
         <RevealSection className="text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Frequently Asked Questions</h2>

@@ -21,7 +21,7 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="features" className="bg-[#050B1F] py-24">
+    <section id="features" className="bg-navy-950 py-24">
       <div className="mx-auto max-w-7xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Everything You Need to Stop Fraud</h2>
@@ -34,8 +34,8 @@ export default function Features() {
         <div className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f, i) => (
             <RevealSection key={f.title} delay={(i % 4) * 60}>
-              <div className="group h-full rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-[#3B82F6]/40 hover:bg-white/[0.06]">
-                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#000F9A] to-[#3B82F6]">
+              <div className="group h-full rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-info/40 hover:bg-white/[0.06]">
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-brand-deep to-info">
                   <i className={`fa-solid ${f.icon} text-[15px] text-white`} />
                 </div>
                 <h3 className="text-[15px] font-bold text-white">{f.title}</h3>

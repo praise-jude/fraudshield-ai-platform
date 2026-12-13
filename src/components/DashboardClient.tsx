@@ -213,42 +213,14 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
 
   const kpis = useMemo(
     () => [
-      {
-        label: "Total Transactions",
-        value: txCount.toLocaleString(),
-        sub: "Last 24 hours",
-        subColor: "#6B7280",
-        icon: "fa-solid fa-arrow-right-arrow-left",
-        iconBg: "#EAF0FF",
-        iconColor: "#000F9A",
-      },
+      { label: "Transactions", value: txCount.toLocaleString(), sub: "Most recent activity" },
       {
         label: "Safe",
         value: safeCount.toLocaleString(),
         sub: ((safeCount / Math.max(txCount, 1)) * 100).toFixed(0) + "% of total",
-        subColor: "#22C55E",
-        icon: "fa-solid fa-circle-check",
-        iconBg: "#E9F9EE",
-        iconColor: "#22C55E",
       },
-      {
-        label: "Blocked",
-        value: blockedCount.toLocaleString(),
-        sub: "Auto-blocked",
-        subColor: "#EF4444",
-        icon: "fa-solid fa-ban",
-        iconBg: "#FDEBEB",
-        iconColor: "#EF4444",
-      },
-      {
-        label: "Fraud Prevented",
-        value: "$" + Math.round(fraudPrevented).toLocaleString(),
-        sub: "Estimated savings",
-        subColor: "#FF9300",
-        icon: "fa-solid fa-sack-dollar",
-        iconBg: "#FFF1DC",
-        iconColor: "#FF9300",
-      },
+      { label: "Blocked", value: blockedCount.toLocaleString(), sub: "Blocked automatically" },
+      { label: "Fraud prevented", value: "$" + Math.round(fraudPrevented).toLocaleString(), sub: "Estimated savings" },
     ],
     [txCount, safeCount, blockedCount, fraudPrevented]
   );
@@ -294,13 +266,13 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   const activeAlertsCount = cases.filter((c) => c.status !== "resolved").length;
 
   return (
-    <div className="flex h-screen w-full overflow-hidden bg-[#F3F4F6] text-[#1F2937] dark:bg-[#0B0F1A] dark:text-white">
+    <div className="flex h-screen w-full overflow-hidden bg-ink-100 text-ink-800 dark:bg-night dark:text-white">
       <Sidebar
         navItems={visibleNav}
         activeView={activeView}
         onNavigate={setActiveView}
         liveOn={liveOn}
-        onToggleLive={() => setLiveOn((v) => !v)}
+        onToggleLive={canSimulate ? () => setLiveOn((v) => !v) : undefined}
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
       />

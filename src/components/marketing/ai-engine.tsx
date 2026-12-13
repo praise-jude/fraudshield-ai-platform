@@ -10,7 +10,7 @@ const PIPELINE = [
 
 export default function AiEngine() {
   return (
-    <section className="bg-[#050B1F] py-24">
+    <section className="bg-navy-950 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Inside the AI Engine</h2>
@@ -34,7 +34,7 @@ export default function AiEngine() {
               {PIPELINE.map((stage, i) => (
                 <div key={stage.label} className="flex flex-col items-center gap-3 sm:flex-row">
                   <div className="flex flex-col items-center gap-2">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-[#000F9A] to-[#3B82F6] shadow-[0_0_24px_rgba(59,130,246,0.35)]">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br from-brand-deep to-info shadow-[0_0_24px_rgba(59,130,246,0.35)]">
                       <i className={`fa-solid ${stage.icon} text-lg text-white`} />
                     </div>
                     <span className="text-center text-xs font-semibold text-white/70">{stage.label}</span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { signInSchema, type SignInInput } from "@/lib/validation/auth";
 
+const REMEMBERED_EMAIL_KEY = "fraudshield:remembered-email";
+
 export default function SignInPage() {
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
@@ -18,8 +20,16 @@ export default function SignInPage() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors },
   } = useForm<SignInInput>({ resolver: zodResolver(signInSchema) });
+
+  useEffect(() => {
+    const email = localStorage.getItem(REMEMBERED_EMAIL_KEY);
+    if (!email) return;
+    setValue("email", email);
+    setValue("rememberMe", true);
+  }, [setValue]);
 
   async function onSubmit(values: SignInInput) {
     setServerError(null);
@@ -35,6 +45,9 @@ export default function SignInPage() {
         setServerError(data.error ?? "Sign in failed");
         return;
       }
+      // Only the email is stored; the browser's password manager handles passwords.
+      if (values.rememberMe) localStorage.setItem(REMEMBERED_EMAIL_KEY, values.email);
+      else localStorage.removeItem(REMEMBERED_EMAIL_KEY);
       router.push("/dashboard");
       router.refresh();
     } catch {
@@ -69,21 +82,21 @@ export default function SignInPage() {
           error={errors.password?.message}
         />
         <div className="flex items-center justify-between text-sm">
-          <label className="flex items-center gap-2 text-[#374151] dark:text-white/70">
+          <label className="flex items-center gap-2 text-ink-700 dark:text-white/70">
             <input type="checkbox" {...register("rememberMe")} className="h-4 w-4 rounded border-gray-300" />
             Remember me
           </label>
-          <Link href="/auth/forgot-password" className="font-medium text-[#FF9300] hover:underline">
+          <Link href="/auth/forgot-password" className="font-medium text-brand hover:underline">
             Forgot password?
           </Link>
         </div>
-        <Button type="submit" disabled={loading} className="bg-[#FF9300] hover:bg-[#000F9A]">
+        <Button type="submit" disabled={loading} className="bg-brand hover:bg-brand-deep">
           {loading ? "Signing in…" : "Sign in"}
         </Button>
       </form>
-      <p className="mt-6 text-center text-sm text-[#6B7280] dark:text-white/60">
+      <p className="mt-6 text-center text-sm text-ink-500 dark:text-white/60">
         Don&apos;t have an organization account?{" "}
-        <Link href="/auth/sign-up" className="font-medium text-[#FF9300] hover:underline">
+        <Link href="/auth/sign-up" className="font-medium text-brand hover:underline">
           Register
         </Link>
       </p>

@@ -38,7 +38,7 @@ export default function CasesView({ cases, onAdvance, onSelectIdentity }: CasesV
           <div
             key={c.txId}
             onClick={() => setOpenTxId(c.txId)}
-            className="flex flex-wrap cursor-pointer items-center gap-3 rounded-lg border border-[#E5E7EB] bg-white px-5.5 py-4.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] sm:gap-4.5 dark:border-white/10 dark:bg-[#111827]"
+            className="flex flex-wrap cursor-pointer items-center gap-3 rounded-lg border border-ink-200 bg-white px-5.5 py-4.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] sm:gap-4.5 dark:border-white/10 dark:bg-ink-900"
           >
             <div
               className="flex h-[42px] w-[42px] flex-none items-center justify-center rounded-lg"
@@ -47,14 +47,14 @@ export default function CasesView({ cases, onAdvance, onSelectIdentity }: CasesV
               <i className="fa-solid fa-triangle-exclamation" style={{ color: bucket.color, fontSize: 16 }} />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-bold text-[#1F2937] dark:text-white">
+              <div className="text-[14px] font-bold text-ink-800 dark:text-white">
                 {onSelectIdentity ? (
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
                       onSelectIdentity(c.tx.customer);
                     }}
-                    className="hover:text-[#FF9300] hover:underline"
+                    className="hover:text-brand hover:underline"
                   >
                     {c.tx.customer}
                   </button>
@@ -63,13 +63,13 @@ export default function CasesView({ cases, onAdvance, onSelectIdentity }: CasesV
                 )}{" "}
                 &middot; {c.tx.amountDisplay}
               </div>
-              <div className="mt-0.5 text-[12.5px] text-[#6B7280]">
+              <div className="mt-0.5 text-[12.5px] text-ink-500">
                 {c.tx.country} &middot; {c.tx.device} &middot; {c.tx.ip}
                 {c.resolution && <> &middot; {RESOLUTION_LABELS[c.resolution]}</>}
               </div>
             </div>
             <div className="min-w-[80px] text-right">
-              <div className="text-[11px] font-semibold text-[#9CA3AF]">RISK SCORE</div>
+              <div className="text-[11px] font-semibold text-ink-400">RISK SCORE</div>
               <div className="text-[16px] font-extrabold" style={{ color: bucket.color }}>
                 {c.tx.riskScore}
               </div>
@@ -85,7 +85,7 @@ export default function CasesView({ cases, onAdvance, onSelectIdentity }: CasesV
                 e.stopPropagation();
                 if (c.status !== "resolved") setOpenTxId(c.txId);
               }}
-              className="cursor-pointer whitespace-nowrap rounded-full bg-[#FF9300] px-4 py-2.5 text-[12.5px] font-bold text-white"
+              className="cursor-pointer whitespace-nowrap rounded-full bg-brand px-4 py-2.5 text-[12.5px] font-bold text-white"
             >
               {meta.action}
             </div>

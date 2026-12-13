@@ -4,6 +4,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Brand palette: change a value here to restyle every screen that uses it. */
+@theme {
+  --color-brand: #ff9300;
+  --color-brand-light: #ffa733;
+  --color-brand-deep: #000f9a;
+  --color-brand-tint: #fff4e0;
+  --color-brand-tint-strong: #fff1dc;
+  --color-navy-950: #050b1f;
+  --color-navy-900: #0b1230;
+  --color-night: #0b0f1a;
+  --color-night-deep: #030712;
+  --color-ink-50: #f9fafb;
+  --color-ink-100: #f3f4f6;
+  --color-ink-200: #e5e7eb;
+  --color-ink-300: #d1d5db;
+  --color-ink-400: #9ca3af;
+  --color-ink-500: #6b7280;
+  --color-ink-600: #4b5563;
+  --color-ink-700: #374151;
+  --color-ink-800: #1f2937;
+  --color-ink-900: #111827;
+  --color-success: #22c55e;
+  --color-info: #3b82f6;
+  --color-info-light: #60a5fa;
+  --color-danger: #ef4444;
+  --color-warning: #eab308;
+  --color-warning-ink: #92400e;
+}
+
 @theme inline {
   --font-sans: var(--font-sans);
   --font-heading: var(--font-sans);

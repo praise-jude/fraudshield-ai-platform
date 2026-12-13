@@ -30,7 +30,7 @@ const TIERS = [
 
 export default function PricingPreview() {
   return (
-    <section id="pricing" className="bg-[#0B1230] py-24">
+    <section id="pricing" className="bg-navy-900 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Simple, Scalable Pricing</h2>
@@ -43,7 +43,7 @@ export default function PricingPreview() {
               <div
                 className={`flex h-full flex-col rounded-2xl border p-7 ${
                   tier.highlight
-                    ? "border-[#FF9300]/50 bg-gradient-to-b from-[#FF9300]/[0.08] to-transparent"
+                    ? "border-brand/50 bg-gradient-to-b from-brand/[0.08] to-transparent"
                     : "border-white/10 bg-white/[0.03]"
                 }`}
               >
@@ -52,7 +52,7 @@ export default function PricingPreview() {
                 <ul className="mt-6 flex flex-1 flex-col gap-3">
                   {tier.features.map((f) => (
                     <li key={f} className="flex items-start gap-2.5 text-[13.5px] text-white/80">
-                      <i className="fa-solid fa-check mt-0.5 flex-none text-[#22C55E]" />
+                      <i className="fa-solid fa-check mt-0.5 flex-none text-success" />
                       {f}
                     </li>
                   ))}
@@ -61,7 +61,7 @@ export default function PricingPreview() {
                   href={tier.href}
                   className={`mt-7 rounded-lg px-4 py-2.5 text-center text-sm font-bold transition ${
                     tier.highlight
-                      ? "bg-[#FF9300] text-[#050B1F] hover:bg-[#ffa733]"
+                      ? "bg-brand text-navy-950 hover:bg-brand-light"
                       : "border border-white/15 text-white hover:bg-white/10"
                   }`}
                 >

@@ -18,7 +18,7 @@ const BARS = [42, 68, 55, 80, 60, 90, 74];
 
 export default function DashboardPreview() {
   return (
-    <section id="dashboard-preview" className="bg-[#050B1F] py-24">
+    <section id="dashboard-preview" className="bg-navy-950 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">See It In Action</h2>
@@ -26,13 +26,13 @@ export default function DashboardPreview() {
         </RevealSection>
 
         <RevealSection delay={100}>
-          <div className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-[#0B1230] shadow-[0_20px_80px_rgba(0,0,0,0.5)]">
+          <div className="mt-14 overflow-hidden rounded-2xl border border-white/10 bg-navy-900 shadow-[0_20px_80px_rgba(0,0,0,0.5)]">
             <div className="flex items-center gap-1.5 border-b border-white/10 px-5 py-3">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#EF4444]/60" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#EAB308]/60" />
-              <span className="h-2.5 w-2.5 rounded-full bg-[#22C55E]/60" />
+              <span className="h-2.5 w-2.5 rounded-full bg-danger/60" />
+              <span className="h-2.5 w-2.5 rounded-full bg-warning/60" />
+              <span className="h-2.5 w-2.5 rounded-full bg-success/60" />
               <span className="ml-3 flex items-center gap-1.5 text-xs font-medium text-white/40">
-                <span className="h-1.5 w-1.5 animate-rm-pulse rounded-full bg-[#22C55E]" />
+                <span className="h-1.5 w-1.5 animate-rm-pulse rounded-full bg-success" />
                 Live monitoring
               </span>
             </div>
@@ -76,7 +76,7 @@ export default function DashboardPreview() {
                   {BARS.map((h, i) => (
                     <div
                       key={i}
-                      className="flex-1 rounded-t bg-gradient-to-t from-[#000F9A] to-[#3B82F6]"
+                      className="flex-1 rounded-t bg-gradient-to-t from-brand-deep to-info"
                       style={{ height: `${h}%` }}
                     />
                   ))}

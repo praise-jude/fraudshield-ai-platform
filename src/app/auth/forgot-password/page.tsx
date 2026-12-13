@@ -42,7 +42,7 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <AuthShell title="Check your email" subtitle="If that account exists, a reset link is on its way">
-        <Link href="/auth/sign-in" className="block text-center text-sm font-medium text-[#FF9300] hover:underline">
+        <Link href="/auth/sign-in" className="block text-center text-sm font-medium text-brand hover:underline">
           Back to sign in
         </Link>
       </AuthShell>
@@ -65,11 +65,11 @@ export default function ForgotPasswordPage() {
           register={register("email")}
           error={errors.email?.message}
         />
-        <Button type="submit" disabled={loading} className="bg-[#FF9300] hover:bg-[#000F9A]">
+        <Button type="submit" disabled={loading} className="bg-brand hover:bg-brand-deep">
           {loading ? "Sending…" : "Send reset link"}
         </Button>
       </form>
-      <Link href="/auth/sign-in" className="mt-6 block text-center text-sm font-medium text-[#FF9300] hover:underline">
+      <Link href="/auth/sign-in" className="mt-6 block text-center text-sm font-medium text-brand hover:underline">
         Back to sign in
       </Link>
     </AuthShell>

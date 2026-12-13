@@ -19,9 +19,9 @@ const CATEGORIES: ScamCategory[] = [
   },
   {
     code: "credential_harvest",
-    label: "Requests a one-time code, PIN, or password",
+    label: "Mentions a one-time code, PIN, password or ID number",
     weight: 40,
-    patterns: [/\botp\b/i, /\bone[\s-]?time password\b/i, /\bcvv\b/i, /\bpin\s*(code|number)?\b/i, /\bverification code\b/i, /\bconfirm your password\b/i],
+    patterns: [/\botp\b/i, /\bone[\s-]?time password\b/i, /\bcvv\b/i, /\bpin\s*(code|number)?\b/i, /\bverification code\b/i, /\bconfirm your password\b/i, /\bbvn\b/i, /\b(send|share|provide|confirm|update|verify|link)\b[^.!?]{0,30}\bnin\b/i, /\batm card (number|details)\b/i],
   },
   {
     code: "lottery",

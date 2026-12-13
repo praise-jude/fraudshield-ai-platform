@@ -17,7 +17,7 @@ const INDUSTRIES = [
 
 export default function Industries() {
   return (
-    <section id="industries" className="bg-[#050B1F] py-24">
+    <section id="industries" className="bg-navy-950 py-24">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-extrabold text-white sm:text-4xl">Built For Every Industry</h2>
@@ -27,9 +27,9 @@ export default function Industries() {
         <div className="mt-14 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {INDUSTRIES.map((ind, i) => (
             <RevealSection key={ind.label} delay={(i % 4) * 60}>
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:border-[#3B82F6]/40">
+              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-4 transition hover:border-info/40">
                 <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-white/5">
-                  <i className={`fa-solid ${ind.icon} text-[14px] text-[#60A5FA]`} />
+                  <i className={`fa-solid ${ind.icon} text-[14px] text-info-light`} />
                 </div>
                 <span className="text-[13.5px] font-semibold text-white/85">{ind.label}</span>
               </div>

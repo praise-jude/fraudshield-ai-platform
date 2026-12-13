@@ -10,7 +10,7 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <section className="bg-gradient-to-b from-[#050B1F] to-[#0B1230] py-20">
+    <section className="bg-gradient-to-b from-navy-950 to-navy-900 py-20">
       <div className="mx-auto max-w-6xl px-6">
         <RevealSection>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">

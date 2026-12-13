@@ -59,12 +59,12 @@ function ListSection({
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <div className="text-[15px] font-bold text-[#1F2937] dark:text-white">{title}</div>
-        <div className="text-[12.5px] text-[#6B7280]">{description}</div>
+        <div className="text-[15px] font-bold text-ink-800 dark:text-white">{title}</div>
+        <div className="text-[12.5px] text-ink-500">{description}</div>
       </div>
 
       {entries.length === 0 && !adding && (
-        <div className="rounded-lg border border-dashed border-[#E5E7EB] px-4 py-6 text-center text-[13px] text-[#9CA3AF] dark:border-white/10">
+        <div className="rounded-lg border border-dashed border-ink-200 px-4 py-6 text-center text-[13px] text-ink-400 dark:border-white/10">
           No entries yet.
         </div>
       )}
@@ -72,7 +72,7 @@ function ListSection({
       {entries.map((entry) => (
         <div
           key={entry.id}
-          className="flex flex-wrap items-center gap-3 rounded-lg border border-[#E5E7EB] bg-white px-5 py-3.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-[#111827]"
+          className="flex flex-wrap items-center gap-3 rounded-lg border border-ink-200 bg-white px-5 py-3.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-ink-900"
         >
           <div
             className="flex h-9 w-9 flex-none items-center justify-center rounded-lg"
@@ -81,8 +81,8 @@ function ListSection({
             <i className="fa-solid fa-ban" style={{ color: accentColor, fontSize: 14 }} />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[13.5px] font-bold text-[#1F2937] dark:text-white">{entry.value}</div>
-            <div className="text-[12px] text-[#6B7280]">
+            <div className="text-[13.5px] font-bold text-ink-800 dark:text-white">{entry.value}</div>
+            <div className="text-[12px] text-ink-500">
               {ENTRY_TYPE_OPTIONS.find((o) => o.value === entry.entryType)?.label}
               {entry.reason && <> &middot; {entry.reason}</>}
               {entry.createdByName && <> &middot; added by {entry.createdByName}</>}
@@ -91,7 +91,7 @@ function ListSection({
           {canManage && (
             <button
               onClick={() => onRemove(entry.id)}
-              className="text-[12px] font-semibold text-[#EF4444] hover:underline"
+              className="text-[12px] font-semibold text-danger hover:underline"
             >
               Remove
             </button>
@@ -129,7 +129,7 @@ function ListSection({
                   placeholder={form.entryType === "imei" ? "15-digit IMEI" : undefined}
                 />
                 {imeiInvalid && (
-                  <p className="text-[11.5px] text-[#EF4444]">Not a valid IMEI (expected 15 digits, valid checksum).</p>
+                  <p className="text-[11.5px] text-danger">Not a valid IMEI (expected 15 digits, valid checksum).</p>
                 )}
               </div>
             </div>
@@ -154,7 +154,7 @@ function ListSection({
         ) : (
           <button
             onClick={() => setAdding(true)}
-            className="rounded-lg border border-dashed border-[#D1D5DB] py-3 text-[13px] font-semibold text-[#6B7280] hover:text-[#374151]"
+            className="rounded-lg border border-dashed border-ink-300 py-3 text-[13px] font-semibold text-ink-500 hover:text-ink-700"
           >
             <i className="fa-solid fa-plus mr-2" />
             Add to {title.toLowerCase()}
@@ -176,9 +176,9 @@ function QuickCheck({ entries }: { entries: WatchlistEntry[] }) {
   const imeiHint = normalized.length > 0 && /^\d+$/.test(normalized) && !isValidImei(normalized);
 
   return (
-    <div className="rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] p-5 dark:border-white/10 dark:bg-white/5">
-      <div className="mb-1 text-[15px] font-bold text-[#1F2937] dark:text-white">Quick check</div>
-      <p className="mb-3 text-[12.5px] text-[#6B7280]">
+    <div className="rounded-lg border border-ink-200 bg-ink-50 p-5 dark:border-white/10 dark:bg-white/5">
+      <div className="mb-1 text-[15px] font-bold text-ink-800 dark:text-white">Quick check</div>
+      <p className="mb-3 text-[12.5px] text-ink-500">
         Check a customer name, device, IP, phone number, or IMEI against your organization&apos;s own
         watchlist — no external lookup, just what you&apos;ve already flagged.
       </p>
@@ -190,10 +190,10 @@ function QuickCheck({ entries }: { entries: WatchlistEntry[] }) {
       />
 
       {normalized && matches.length === 0 && (
-        <div className="flex items-center gap-2 text-[13px] text-[#6B7280]">
+        <div className="flex items-center gap-2 text-[13px] text-ink-500">
           <i className="fa-solid fa-circle-info" />
           Not on your watchlist.
-          {imeiHint && <span className="text-[#9CA3AF]"> (also not a valid IMEI format)</span>}
+          {imeiHint && <span className="text-ink-400"> (also not a valid IMEI format)</span>}
         </div>
       )}
       {matches.map((m) => (

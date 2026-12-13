@@ -70,14 +70,14 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
         return (
           <div
             key={rule.id}
-            className="flex flex-col gap-3 rounded-lg border border-[#E5E7EB] bg-white px-5.5 py-4.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-[#111827]"
+            className="flex flex-col gap-3 rounded-lg border border-ink-200 bg-white px-5.5 py-4.5 shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1),0_2px_4px_-2px_rgba(0,0,0,0.1)] dark:border-white/10 dark:bg-ink-900"
           >
             <div className="flex flex-wrap items-center gap-2">
               <div className="min-w-0 flex-1">
-                <div className="text-[14px] font-bold text-[#1F2937] dark:text-white">{rule.name}</div>
-                <div className="mt-[3px] text-[12.5px] text-[#6B7280]">{rule.description}</div>
+                <div className="text-[14px] font-bold text-ink-800 dark:text-white">{rule.name}</div>
+                <div className="mt-[3px] text-[12.5px] text-ink-500">{rule.description}</div>
                 {rule.ruleType && (
-                  <div className="mt-1 text-[11px] font-medium text-[#9CA3AF]">
+                  <div className="mt-1 text-[11px] font-medium text-ink-400">
                     {RULE_TYPE_OPTIONS.find((o) => o.value === rule.ruleType)?.label}
                     {" · "}
                     {JSON.stringify(rule.config)}
@@ -86,7 +86,7 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
               </div>
               <button
                 onClick={() => (isEditing ? setEditingId(null) : startEdit(rule))}
-                className="text-[12px] font-semibold text-[#FF9300]"
+                className="text-[12px] font-semibold text-brand"
               >
                 {isEditing ? "Cancel" : "Edit"}
               </button>
@@ -103,9 +103,9 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
             </div>
 
             {isEditing && (
-              <div className="border-t border-[#E5E7EB] pt-3 dark:border-white/10">
+              <div className="border-t border-ink-200 pt-3 dark:border-white/10">
                 <RuleConfigFields state={editForm} onChange={setEditForm} />
-                <Button className="mt-3 bg-[#FF9300] hover:bg-[#000F9A]" onClick={() => saveEdit(rule.id)}>
+                <Button className="mt-3 bg-brand hover:bg-brand-deep" onClick={() => saveEdit(rule.id)}>
                   Save rule
                 </Button>
               </div>
@@ -115,9 +115,9 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
       })}
 
       {creating ? (
-        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-[#FF9300] bg-white px-5.5 py-4.5 dark:bg-[#111827]">
+        <div className="flex flex-col gap-3 rounded-lg border border-dashed border-brand bg-white px-5.5 py-4.5 dark:bg-ink-900">
           <div className="flex flex-col gap-1.5">
-            <label className="text-sm font-medium text-[#374151] dark:text-white/70">Rule type</label>
+            <label className="text-sm font-medium text-ink-700 dark:text-white/70">Rule type</label>
             <Select
               value={createForm.ruleType}
               onValueChange={(v) => setCreateForm({ ...createForm, ruleType: v as RuleType })}
@@ -136,7 +136,7 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
           </div>
           <RuleConfigFields state={createForm} onChange={setCreateForm} />
           <div className="flex gap-2">
-            <Button className="bg-[#FF9300] hover:bg-[#000F9A]" onClick={saveCreate}>
+            <Button className="bg-brand hover:bg-brand-deep" onClick={saveCreate}>
               Create rule
             </Button>
             <Button variant="outline" onClick={() => setCreating(false)}>
@@ -147,7 +147,7 @@ export default function RulesView({ rules, onToggle, onUpdate, onCreate }: Rules
       ) : (
         <button
           onClick={() => setCreating(true)}
-          className="rounded-lg border border-dashed border-[#D1D5DB] py-3 text-[13px] font-semibold text-[#6B7280] hover:border-[#FF9300] hover:text-[#FF9300]"
+          className="rounded-lg border border-dashed border-ink-300 py-3 text-[13px] font-semibold text-ink-500 hover:border-brand hover:text-brand"
         >
           <i className="fa-solid fa-plus mr-2" />
           Add rule

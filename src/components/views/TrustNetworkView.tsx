@@ -111,8 +111,8 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
 
   return (
     <div className="flex max-w-[720px] flex-col gap-8">
-      <div className="flex items-start gap-2.5 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] px-4 py-3 text-[12.5px] text-[#6B7280] dark:border-white/10 dark:bg-white/5">
-        <i className="fa-solid fa-circle-info mt-0.5 flex-none text-[#9CA3AF]" />
+      <div className="flex items-start gap-2.5 rounded-lg border border-ink-200 bg-ink-50 px-4 py-3 text-[12.5px] text-ink-500 dark:border-white/10 dark:bg-white/5">
+        <i className="fa-solid fa-circle-info mt-0.5 flex-none text-ink-400" />
         <div>
           Trust Passports and scam reports are <strong>public</strong> — visible to anyone, including
           unauthenticated visitors, once published. A single report doesn&apos;t go public on its own; it
@@ -121,12 +121,12 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
       </div>
 
       <section>
-        <h3 className="mb-2 text-[15px] font-bold text-[#1F2937] dark:text-white">My Trust Passport</h3>
+        <h3 className="mb-2 text-[15px] font-bold text-ink-800 dark:text-white">My Trust Passport</h3>
 
-        {slug === undefined && <p className="text-sm text-[#6B7280]">Loading…</p>}
+        {slug === undefined && <p className="text-sm text-ink-500">Loading…</p>}
 
         {slug === null && (
-          <div className="flex flex-col gap-3 rounded-lg border border-[#E5E7EB] p-5 dark:border-white/10">
+          <div className="flex flex-col gap-3 rounded-lg border border-ink-200 p-5 dark:border-white/10">
             <div className="flex flex-col gap-1.5">
               <Label>Type</Label>
               <Select value={subjectType} onValueChange={(v) => setSubjectType(v as TrustSubjectType)}>
@@ -145,7 +145,7 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
             </div>
             {claimError && <p className="text-[12px] text-red-500">{claimError}</p>}
             <Button
-              className="w-fit bg-[#FF9300] hover:bg-[#000F9A]"
+              className="w-fit bg-brand hover:bg-brand-deep"
               disabled={!displayName.trim() || claiming}
               onClick={handleClaim}
             >
@@ -155,22 +155,22 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
         )}
 
         {slug && (
-          <div className="flex flex-col gap-4 rounded-lg border border-[#E5E7EB] bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[#111827]">
+          <div className="flex flex-col gap-4 rounded-lg border border-ink-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-ink-900">
             <div className="flex flex-wrap items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element -- server-generated PNG, no next/image benefit */}
-              <img src={`/api/trust/passports/${slug}/qr`} alt="Trust passport QR code" className="h-24 w-24 rounded-lg border border-[#E5E7EB] dark:border-white/10" />
+              <img src={`/api/trust/passports/${slug}/qr`} alt="Trust passport QR code" className="h-24 w-24 rounded-lg border border-ink-200 dark:border-white/10" />
               <div className="flex flex-col gap-1.5">
                 <a
                   href={`/trust/${slug}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[13.5px] font-semibold text-[#FF9300] hover:underline"
+                  className="text-[13.5px] font-semibold text-brand hover:underline"
                 >
                   View public passport →
                 </a>
-                <div className="text-[12px] text-[#6B7280]">
+                <div className="text-[12px] text-ink-500">
                   Embed badge:
-                  <code className="ml-1.5 rounded bg-[#F3F4F6] px-1.5 py-0.5 text-[11px] dark:bg-white/10">
+                  <code className="ml-1.5 rounded bg-ink-100 px-1.5 py-0.5 text-[11px] dark:bg-white/10">
                     {`<img src="/api/trust/badge/${slug}" alt="FraudShield Trust Badge" />`}
                   </code>
                 </div>
@@ -178,16 +178,16 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
             </div>
 
             {canVerifyIdentity && (
-              <div className="border-t border-[#E5E7EB] pt-4 dark:border-white/10">
-                <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-[#6B7280]">Verify My Identity</h4>
-                <p className="mb-3 text-[12px] text-[#9CA3AF]">
+              <div className="border-t border-ink-200 pt-4 dark:border-white/10">
+                <h4 className="mb-1 text-xs font-bold uppercase tracking-wide text-ink-500">Verify My Identity</h4>
+                <p className="mb-3 text-[12px] text-ink-400">
                   Runs a NIN lookup on your own identity. Nothing about the verified name/DOB/photo is
                   stored — only a &quot;verified&quot; checkmark and date get added to your public passport,
                   and only if you choose to link it below.
                 </p>
                 <div className="flex flex-col gap-2">
                   <Input value={selfNin} onChange={(e) => setSelfNin(e.target.value)} placeholder="Enter your NIN" />
-                  <label className="flex items-center gap-2 text-[12.5px] text-[#6B7280]">
+                  <label className="flex items-center gap-2 text-[12.5px] text-ink-500">
                     <input type="checkbox" checked={selfConsent} onChange={(e) => setSelfConsent(e.target.checked)} />
                     I consent to this verification
                   </label>
@@ -195,7 +195,7 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
                     size="sm"
                     disabled={!selfNin.trim() || !selfConsent || selfVerifying}
                     onClick={handleSelfVerify}
-                    className="w-fit bg-[#FF9300] hover:bg-[#000F9A]"
+                    className="w-fit bg-brand hover:bg-brand-deep"
                   >
                     {selfVerifying ? "Verifying…" : "Verify"}
                   </Button>
@@ -203,12 +203,12 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
                 </div>
 
                 {selfVerifyResult && (
-                  <div className="mt-3 flex flex-col gap-2 rounded-lg bg-[#F9FAFB] p-3 text-[13px] dark:bg-white/5">
-                    <div className="text-[#1F2937] dark:text-white/90">
+                  <div className="mt-3 flex flex-col gap-2 rounded-lg bg-ink-50 p-3 text-[13px] dark:bg-white/5">
+                    <div className="text-ink-800 dark:text-white/90">
                       Verified: {[selfVerifyResult.firstName, selfVerifyResult.lastName].filter(Boolean).join(" ")}
                     </div>
                     {linkedToPassport ? (
-                      <span className="text-[12px] font-semibold text-[#22C55E]">
+                      <span className="text-[12px] font-semibold text-success">
                         <i className="fa-solid fa-circle-check mr-1" />
                         Added to your Trust Passport
                       </span>
@@ -226,8 +226,8 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
       </section>
 
       <section>
-        <h3 className="mb-2 text-[15px] font-bold text-[#1F2937] dark:text-white">Report a Scam</h3>
-        <div className="flex flex-col gap-3 rounded-lg border border-[#E5E7EB] p-5 dark:border-white/10">
+        <h3 className="mb-2 text-[15px] font-bold text-ink-800 dark:text-white">Report a Scam</h3>
+        <div className="flex flex-col gap-3 rounded-lg border border-ink-200 p-5 dark:border-white/10">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <Label>Type</Label>
@@ -257,9 +257,9 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
             <Label>What happened (optional)</Label>
             <Input value={reportForm.description} onChange={(e) => setReportForm({ ...reportForm, description: e.target.value })} />
           </div>
-          {reportResult && <p className="text-[12.5px] text-[#6B7280]">{reportResult}</p>}
+          {reportResult && <p className="text-[12.5px] text-ink-500">{reportResult}</p>}
           <Button
-            className="w-fit bg-[#FF9300] hover:bg-[#000F9A]"
+            className="w-fit bg-brand hover:bg-brand-deep"
             disabled={!reportForm.targetValue.trim() || submittingReport}
             onClick={handleReport}
           >
@@ -268,7 +268,7 @@ export default function TrustNetworkView({ canClaimBusiness, canVerifyIdentity }
         </div>
       </section>
 
-      <a href="/trust/map" target="_blank" rel="noreferrer" className="text-[13.5px] font-semibold text-[#FF9300] hover:underline">
+      <a href="/trust/map" target="_blank" rel="noreferrer" className="text-[13.5px] font-semibold text-brand hover:underline">
         View Global Fraud Map →
       </a>
     </div>

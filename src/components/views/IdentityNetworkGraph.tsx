@@ -31,7 +31,7 @@ export default function IdentityNetworkGraph({ profile, onSelectIdentity }: Iden
   const centerBucket = riskBucket(profile.stats.maxRiskScore);
 
   if (linkNodes.length === 0 && related.length === 0) {
-    return <p className="text-sm text-[#9CA3AF]">No shared devices or IP addresses with other identities.</p>;
+    return <p className="text-sm text-ink-400">No shared devices or IP addresses with other identities.</p>;
   }
 
   return (
