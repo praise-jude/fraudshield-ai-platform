@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import BankLetter from "./BankLetter";
 import MessageChecker from "./MessageChecker";
 
 export const metadata: Metadata = {
@@ -35,6 +36,7 @@ export default function CheckPage() {
             <li>Report it to the police or your country&apos;s cybercrime unit, and take those records with you.</li>
             <li>Ignore anyone who offers to recover your money for a fee. That is usually a second scam.</li>
           </ol>
+          <BankLetter />
         </section>
       </div>
     </div>

@@ -83,7 +83,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   const [txSearch, setTxSearch] = useState("");
   const [txRiskFilter, setTxRiskFilter] = useState("all");
   const [liveOn, setLiveOn] = useState(canSimulate);
-  const [toastMessage, setToastMessage] = useState("");
+  const [toast, setToast] = useState({ message: "", error: false });
   const [openIdentity, setOpenIdentity] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -91,18 +91,30 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
   liveOnRef.current = liveOn;
   const toastTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
+  const showToast = useCallback((message: string, error = false) => {
+    clearTimeout(toastTimer.current);
+    setToast({ message, error });
+    toastTimer.current = setTimeout(() => setToast({ message: "", error: false }), error ? 5000 : 2400);
+  }, []);
+
+  const showError = useCallback((what: string) => showToast(`Couldn't ${what}. Please try again.`, true), [showToast]);
+
   useEffect(() => {
     let cancelled = false;
-    getBootstrap().then((data) => {
-      if (cancelled) return;
-      setTransactions(data.transactions);
-      setCases(data.cases);
-      setRules(data.rules);
-    });
+    getBootstrap()
+      .then((data) => {
+        if (cancelled) return;
+        setTransactions(data.transactions);
+        setCases(data.cases);
+        setRules(data.rules);
+      })
+      .catch(() => {
+        if (!cancelled) showError("load your data");
+      });
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [showError]);
 
   useEffect(() => {
     if (activeView !== "audit" && activeView !== "security") return;
@@ -145,63 +157,72 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
     return () => clearInterval(timer);
   }, [canSimulate]);
 
-  const showToast = useCallback((msg: string) => {
-    clearTimeout(toastTimer.current);
-    setToastMessage(msg);
-    toastTimer.current = setTimeout(() => setToastMessage(""), 2400);
-  }, []);
-
   const handleAdvanceCase = useCallback((txId: string, resolution?: CaseResolution) => {
     void advanceCase(txId, resolution).then(({ status, resolution: appliedResolution }) => {
       setCases((prev) =>
         prev.map((c) => (c.txId === txId ? { ...c, status, resolution: appliedResolution } : c))
       );
-    });
-  }, []);
+    }).catch(() => showError("update the case"));
+  }, [showError]);
 
   const handleToggleRule = useCallback((id: string, enabled: boolean) => {
-    void toggleRule(id, enabled);
-    setRules((prev) => prev.map((r) => (r.id === id ? { ...r, enabled } : r)));
-  }, []);
+    const apply = (value: boolean) => setRules((prev) => prev.map((r) => (r.id === id ? { ...r, enabled: value } : r)));
+    apply(enabled);
+    void toggleRule(id, enabled).catch(() => {
+      apply(!enabled);
+      showError("change the rule");
+    });
+  }, [showError]);
 
   const handleUpdateRule = useCallback(
     (id: string, fields: { name: string; description: string; ruleType: RuleType; config: Record<string, unknown> }) => {
       void updateRule(id, fields).then(({ rule }) => {
         setRules((prev) => prev.map((r) => (r.id === id ? rule : r)));
-      });
+      }).catch(() => showError("save the rule"));
     },
-    []
+    [showError]
   );
 
   const handleCreateRule = useCallback(
     (fields: { name: string; description: string; ruleType: RuleType; config: Record<string, unknown> }) => {
       void createRule(fields).then(({ rule }) => {
         setRules((prev) => [...prev, rule]);
-      });
+      }).catch(() => showError("create the rule"));
     },
-    []
+    [showError]
   );
 
   const handleAddWatchlistEntry = useCallback(
     (fields: { listType: WatchlistType; entryType: WatchlistEntryType; value: string; reason?: string }) => {
       void addWatchlistEntry(fields).then(({ entry }) => {
         setWatchlist((prev) => [entry, ...prev]);
-      });
+      }).catch(() => showError("add the entry"));
     },
-    []
+    [showError]
   );
 
   const handleRemoveWatchlistEntry = useCallback((id: number) => {
     void removeWatchlistEntry(id).then(() => {
       setWatchlist((prev) => prev.filter((e) => e.id !== id));
-    });
-  }, []);
+    }).catch(() => showError("remove the entry"));
+  }, [showError]);
 
   const handleExportReport = useCallback(
     (report: Report) => {
-      void exportReport(report.id).then(() => showToast(`${report.name} exported`));
+      void exportReport(report.id)
+        .then(({ filename, csv }) => {
+          // The leading BOM makes Excel read symbols such as the naira sign correctly.
+          const url = URL.createObjectURL(new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8" }));
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = filename;
+          link.click();
+          URL.revokeObjectURL(url);
+          showToast(`${report.name} downloaded`);
+        })
+        .catch(() => showError(`export the ${report.name}`));
     },
-    [showToast]
+    [showToast, showError]
   );
 
   const txCount = transactions.length;
@@ -284,6 +305,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
           userName={userName}
           userInitials={userInitials}
           onOpenSidebar={() => setSidebarOpen(true)}
+          onOpenCases={visibleNav.some((item) => item.id === "cases") ? () => setActiveView("cases") : undefined}
         />
 
         <div className="flex-1 overflow-y-auto p-4 md:p-7">
@@ -348,7 +370,7 @@ export default function DashboardClient({ role, userName, userInitials }: Dashbo
         />
       )}
 
-      <Toast message={toastMessage} />
+      <Toast message={toast.message} error={toast.error} />
     </div>
   );
 }

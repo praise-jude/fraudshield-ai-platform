@@ -16,9 +16,10 @@ interface TopbarProps {
   userName: string;
   userInitials: string;
   onOpenSidebar: () => void;
+  onOpenCases?: () => void;
 }
 
-export default function Topbar({ title, activeAlertsCount, userName, userInitials, onOpenSidebar }: TopbarProps) {
+export default function Topbar({ title, activeAlertsCount, userName, userInitials, onOpenSidebar, onOpenCases }: TopbarProps) {
   const router = useRouter();
   const { theme, setTheme, resolvedTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -52,14 +53,20 @@ export default function Topbar({ title, activeAlertsCount, userName, userInitial
             <i className={`fa-solid ${theme === "dark" || resolvedTheme === "dark" ? "fa-sun" : "fa-moon"}`} />
           </button>
         )}
-        <div className="relative">
+        <button
+          type="button"
+          onClick={onOpenCases}
+          disabled={!onOpenCases}
+          aria-label={`Open cases, ${activeAlertsCount} unresolved`}
+          className="relative cursor-pointer disabled:cursor-default"
+        >
           <i className="fa-solid fa-bell text-[16px] text-ink-600 dark:text-white/60" />
           {activeAlertsCount > 0 && (
             <span className="absolute -right-[5px] -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-danger text-[9px] font-bold text-white">
               {activeAlertsCount}
             </span>
           )}
-        </div>
+        </button>
         <DropdownMenu>
           <DropdownMenuTrigger className="flex cursor-pointer items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-deep text-[13px] font-bold text-white">

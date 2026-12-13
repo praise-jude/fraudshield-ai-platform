@@ -101,9 +101,9 @@ export function createRule(fields: {
   }).then((res) => json<{ rule: Rule }>(res));
 }
 
-export function exportReport(id: string): Promise<{ report: Report; exportedAt: string }> {
+export function exportReport(id: string): Promise<{ report: Report; exportedAt: string; filename: string; csv: string }> {
   return fetch(`/api/reports/${encodeURIComponent(id)}/export`, { method: "POST" }).then((res) =>
-    json<{ report: Report; exportedAt: string }>(res)
+    json<{ report: Report; exportedAt: string; filename: string; csv: string }>(res)
   );
 }
 

@@ -33,17 +33,22 @@ export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetail
   const [detail, setDetail] = useState<CaseDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [noteText, setNoteText] = useState("");
+  const [error, setError] = useState("");
   const [resolution, setResolution] = useState<CaseResolution>("resolved_legitimate");
 
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    getCaseDetail(txId).then((data) => {
-      if (!cancelled) {
-        setDetail(data);
-        setLoading(false);
-      }
-    });
+    getCaseDetail(txId)
+      .then((data) => {
+        if (!cancelled) {
+          setDetail(data);
+          setLoading(false);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setError("Couldn't load this case. Close it and try again.");
+      });
     return () => {
       cancelled = true;
     };
@@ -51,9 +56,14 @@ export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetail
 
   async function handleAddNote() {
     if (!noteText.trim()) return;
-    const { note } = await addCaseNote(txId, noteText.trim());
-    setNoteText("");
-    setDetail((prev) => (prev ? { ...prev, notes: [note, ...prev.notes] } : prev));
+    setError("");
+    try {
+      const { note } = await addCaseNote(txId, noteText.trim());
+      setNoteText("");
+      setDetail((prev) => (prev ? { ...prev, notes: [note, ...prev.notes] } : prev));
+    } catch {
+      setError("Couldn't save the note. Please try again.");
+    }
   }
 
   function handleResolve() {
@@ -73,6 +83,12 @@ export default function CaseDetailPanel({ txId, onClose, onAdvance }: CaseDetail
             <i className="fa-solid fa-xmark text-lg" />
           </button>
         </div>
+
+        {error && (
+          <p role="alert" className="mb-3 text-sm text-danger">
+            {error}
+          </p>
+        )}
 
         {loading || !detail ? (
           <div className="text-sm text-ink-500">Loading…</div>
