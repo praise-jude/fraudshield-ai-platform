@@ -35,10 +35,18 @@ export async function POST(request: Request) {
   });
 
   if (error || !signInData.user) {
+    console.error("Sign-in failed", { status: error?.status, code: error?.code });
     if (nowLocked) {
       return NextResponse.json(
         { error: "Too many failed attempts. Your account is temporarily locked." },
         { status: 423 }
+      );
+    }
+    // The auth service only reports this once the password has been accepted.
+    if (error?.code === "email_not_confirmed") {
+      return NextResponse.json(
+        { error: "Your email isn't confirmed yet. Open the confirmation link we emailed you, then sign in." },
+        { status: 403 }
       );
     }
     return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
